@@ -49,6 +49,13 @@ public class Constants {
         public static String leftBackMotorName = "LBM";
         public static String rightFrontMotorName = "RFM";
         public static String rightBackMotorName = "RBM";
+        public static String ptoServoName = "PTO";
+        public static String blockerServoName = "B";
+        public static String armLeftServoName = "FAL";
+        public static String armRightServoName = "FAR";
+        public static String intakeMotorName = "IM";
+        public static String breakBeamNameUp = "BU";
+        public static String breakBeamNameDown = "BD";
         public static String pinPointName = "odo";
     }
 
@@ -335,5 +342,33 @@ public class Constants {
         public static PIDCoefficients
                 tPIDCoeff_SplineFollower = new PIDCoefficients(0.11, 0, 0.001),
                 hPIDCoeff_SplineFollower = new PIDCoefficients(0.5, 0, 0.001);
+    }
+
+    public static class IntakeConstants {
+        @Config
+        public static class ArmIntake {
+            public static double collectPose = 0.15;
+            public static double waitPose = 0.85;
+        }
+
+        @Config
+        public static class IntakePowers {
+            public static double collectPower = 1;
+            public static double antiControlPower = -0.2;
+            public static double reversePower = -1;
+            public static double waitPower = 0;
+        }
+
+        @Config
+        public static class PTOPositions {
+            public static double coupledPose = 0.3;
+            public static double uncoupledPose = 0;
+        }
+
+        @Config
+        public static class BlockerPositions {
+            public static double openPose = 0.35;
+            public static double closedPose = 0.1;
+        }
     }
 }

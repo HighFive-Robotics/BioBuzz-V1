@@ -119,7 +119,7 @@ public class HighServo {
         }
     }
 
-    public void initFinished(){
+    public void start(){
         inInit = false;
     }
 
