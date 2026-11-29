@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Testing.Ch
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.core.Modules.DriveModule.Follower.SpeediDrive;
+import org.firstinspires.ftc.teamcode.Core.Modules.DriveModule.Follower.SpeediDrive;
 
 @TeleOp
 public class MotorConfigTest extends LinearOpMode {

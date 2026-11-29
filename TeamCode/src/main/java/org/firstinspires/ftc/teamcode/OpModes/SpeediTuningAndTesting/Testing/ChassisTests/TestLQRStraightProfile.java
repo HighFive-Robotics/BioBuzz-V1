@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Testing.Ch
 import org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Support.LqrLoopBenchmark;
 import org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Support.DriveModelFit;
 import org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Support.ControlLoopTiming;
-import static org.firstinspires.ftc.teamcode.core.Util.utils.Constants.LQRSplineConstants.*;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.LQRSplineConstants.*;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
@@ -16,16 +16,16 @@ import java.util.List;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Tuning.LQRGainCalculator;
-import org.firstinspires.ftc.teamcode.core.Modules.DriveModule.Follower.LQRSplineFollower;
-import org.firstinspires.ftc.teamcode.core.Modules.DriveModule.Follower.LQRSplineFollower.PathMotionProfile;
-import org.firstinspires.ftc.teamcode.core.Modules.DriveModule.Follower.LQRSplineFollower.MecanumPowerAllocator;
-import org.firstinspires.ftc.teamcode.core.Modules.DriveModule.Follower.SpeediDrive;
-import org.firstinspires.ftc.teamcode.core.Util.Algorithm.*;
-import org.firstinspires.ftc.teamcode.core.Util.Algorithm.SplineGenerator.BezierSpline;
-import org.firstinspires.ftc.teamcode.core.Util.Math.Pose;
-import org.firstinspires.ftc.teamcode.core.Util.Math.Vector;
-import org.firstinspires.ftc.teamcode.core.Util.utils.Constants;
-import org.firstinspires.ftc.teamcode.core.Util.utils.Globals;
+import org.firstinspires.ftc.teamcode.Core.Modules.DriveModule.Follower.LQRSplineFollower;
+import org.firstinspires.ftc.teamcode.Core.Modules.DriveModule.Follower.LQRSplineFollower.PathMotionProfile;
+import org.firstinspires.ftc.teamcode.Core.Modules.DriveModule.Follower.LQRSplineFollower.MecanumPowerAllocator;
+import org.firstinspires.ftc.teamcode.Core.Modules.DriveModule.Follower.SpeediDrive;
+import org.firstinspires.ftc.teamcode.Core.Util.Algorithm.*;
+import org.firstinspires.ftc.teamcode.Core.Util.Algorithm.SplineGenerator.BezierSpline;
+import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
+import org.firstinspires.ftc.teamcode.Core.Util.Math.Vector;
+import org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants;
+import org.firstinspires.ftc.teamcode.Core.Util.Utils.Globals;
 
 /** Step 7b: forward-axis model validation, with no along-track feedback or reference slowdown. */
 @Config

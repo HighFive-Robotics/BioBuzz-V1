@@ -1,11 +1,11 @@
 package org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Tuning;
 
-import static org.firstinspires.ftc.teamcode.core.Util.utils.Constants.LQRSplineConstants.forwardKA;
-import static org.firstinspires.ftc.teamcode.core.Util.utils.Constants.LQRSplineConstants.forwardKV;
-import static org.firstinspires.ftc.teamcode.core.Util.utils.Constants.LQRSplineConstants.headingKA;
-import static org.firstinspires.ftc.teamcode.core.Util.utils.Constants.LQRSplineConstants.headingKV;
-import static org.firstinspires.ftc.teamcode.core.Util.utils.Constants.LQRSplineConstants.strafeKA;
-import static org.firstinspires.ftc.teamcode.core.Util.utils.Constants.LQRSplineConstants.strafeKV;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.LQRSplineConstants.forwardKA;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.LQRSplineConstants.forwardKV;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.LQRSplineConstants.headingKA;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.LQRSplineConstants.headingKV;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.LQRSplineConstants.strafeKA;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.LQRSplineConstants.strafeKV;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;

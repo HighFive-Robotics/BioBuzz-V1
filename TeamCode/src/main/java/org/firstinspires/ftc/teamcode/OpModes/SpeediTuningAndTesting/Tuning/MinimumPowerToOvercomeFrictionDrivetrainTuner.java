@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Tuning;
 
-import static org.firstinspires.ftc.teamcode.core.Util.utils.Constants.DRIVE_REFERENCE_VOLTAGE;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.DRIVE_REFERENCE_VOLTAGE;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
@@ -9,9 +9,9 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-import org.firstinspires.ftc.teamcode.core.Modules.DriveModule.Follower.SpeediDrive;
-import org.firstinspires.ftc.teamcode.core.Util.Math.Pose;
-import org.firstinspires.ftc.teamcode.core.Util.utils.Globals;
+import org.firstinspires.ftc.teamcode.Core.Modules.DriveModule.Follower.SpeediDrive;
+import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
+import org.firstinspires.ftc.teamcode.Core.Util.Utils.Globals;
 
 @Config
 @TeleOp

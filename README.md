@@ -7,7 +7,7 @@ A quick guide to calibrating your robot and getting smooth, fast LQR paths.
 Use the robot's normal wheels, mechanisms and weight, on your usual field surface.
 Check that the odometry pods touch the floor and leave room for each test to stop.
 
-Your settings live in [Constants.java](TeamCode/src/main/java/org/firstinspires/ftc/teamcode/core/Util/utils/Constants.java).
+Your settings live in [Constants.java](TeamCode/src/main/java/org/firstinspires/ftc/teamcode/Core/Util/Utils/Constants.java).
 **Dashboard changes are temporary**, so copy accepted values there before restarting.
 Follow the steps in order; the comments in Constants help you find each group.
 

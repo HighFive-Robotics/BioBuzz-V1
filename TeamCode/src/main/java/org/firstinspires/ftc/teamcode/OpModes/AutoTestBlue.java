@@ -5,11 +5,11 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-import org.firstinspires.ftc.teamcode.core.Modules.DriveModule.Follower.SpeediDrive;
-import org.firstinspires.ftc.teamcode.core.Util.Algorithm.SplineGenerator.BezierSpline;
-import org.firstinspires.ftc.teamcode.core.Util.Algorithm.SplineGenerator.CubicBezierCurve;
-import org.firstinspires.ftc.teamcode.core.Util.Math.Pose;
-import org.firstinspires.ftc.teamcode.core.Util.Math.Vector;
+import org.firstinspires.ftc.teamcode.Core.Modules.DriveModule.Follower.SpeediDrive;
+import org.firstinspires.ftc.teamcode.Core.Util.Algorithm.SplineGenerator.BezierSpline;
+import org.firstinspires.ftc.teamcode.Core.Util.Algorithm.SplineGenerator.CubicBezierCurve;
+import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
+import org.firstinspires.ftc.teamcode.Core.Util.Math.Vector;
 
 @Autonomous
 public class AutoTestBlue extends LinearOpMode {

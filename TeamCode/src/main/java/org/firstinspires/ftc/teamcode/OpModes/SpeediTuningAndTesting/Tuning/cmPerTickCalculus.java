@@ -6,20 +6,20 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
-import org.firstinspires.ftc.teamcode.core.Util.Hardware.Encoder;
+import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighEncoder;
 
 @TeleOp
 public class cmPerTickCalculus extends LinearOpMode {
-    Encoder par, perp;
+    HighEncoder par, perp;
 
     @Override
     public void runOpMode() throws InterruptedException {
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
-        par = new Encoder(hardwareMap.get(DcMotorEx.class, "EN_PAR"));
-        perp = new Encoder(hardwareMap.get(DcMotorEx.class, "RBM"));
+        par = new HighEncoder(hardwareMap.get(DcMotorEx.class, "EN_PAR"));
+        perp = new HighEncoder(hardwareMap.get(DcMotorEx.class, "RBM"));
 
-        par.setDirection(Encoder.Direction.REVERSE);
-        perp.setDirection(Encoder.Direction.FORWARD);
+        par.setDirection(HighEncoder.Direction.REVERSE);
+        perp.setDirection(HighEncoder.Direction.FORWARD);
         waitForStart();
 
         while (opModeIsActive()) {

@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Tuning;
 
-import static org.firstinspires.ftc.teamcode.core.Util.utils.Constants.LocalizerConstants.cmPerTickForward;
-import static org.firstinspires.ftc.teamcode.core.Util.utils.Constants.LocalizerConstants.cmPerTickLateral;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.LocalizerConstants.cmPerTickForward;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.LocalizerConstants.cmPerTickLateral;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
@@ -10,9 +10,9 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.core.Modules.DriveModule.Follower.SpeediDrive;
-import org.firstinspires.ftc.teamcode.core.Util.Math.Pose;
-import org.firstinspires.ftc.teamcode.core.Util.Math.Vector;
+import org.firstinspires.ftc.teamcode.Core.Modules.DriveModule.Follower.SpeediDrive;
+import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
+import org.firstinspires.ftc.teamcode.Core.Util.Math.Vector;
 
 /**
  * Spins the robot in place and calculates the two Pinpoint pod offsets, exactly as

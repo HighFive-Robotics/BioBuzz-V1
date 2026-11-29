@@ -1,11 +1,11 @@
 package org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Tuning;
 
-import static org.firstinspires.ftc.teamcode.core.Util.utils.Constants.LQRSplineConstants.hPIDCoeff_LQR;
-import static org.firstinspires.ftc.teamcode.core.Util.utils.Constants.LQRSplineConstants.headingTolerance;
-import static org.firstinspires.ftc.teamcode.core.Util.utils.Constants.LQRSplineConstants.pidHandoverFraction;
-import static org.firstinspires.ftc.teamcode.core.Util.utils.Constants.LQRSplineConstants.positionTolerance;
-import static org.firstinspires.ftc.teamcode.core.Util.utils.Constants.LQRSplineConstants.terminalBreakawayPower;
-import static org.firstinspires.ftc.teamcode.core.Util.utils.Constants.LQRSplineConstants.xyPIDCoeff_LQR;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.LQRSplineConstants.hPIDCoeff_LQR;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.LQRSplineConstants.headingTolerance;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.LQRSplineConstants.pidHandoverFraction;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.LQRSplineConstants.positionTolerance;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.LQRSplineConstants.terminalBreakawayPower;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.LQRSplineConstants.xyPIDCoeff_LQR;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
@@ -16,11 +16,11 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-import org.firstinspires.ftc.teamcode.core.Modules.DriveModule.Follower.SpeediDrive;
-import org.firstinspires.ftc.teamcode.core.Util.Algorithm.SplineGenerator.BezierSpline;
-import org.firstinspires.ftc.teamcode.core.Util.Algorithm.SplineGenerator.CubicBezierCurve;
-import org.firstinspires.ftc.teamcode.core.Util.Math.Pose;
-import org.firstinspires.ftc.teamcode.core.Util.Math.Vector;
+import org.firstinspires.ftc.teamcode.Core.Modules.DriveModule.Follower.SpeediDrive;
+import org.firstinspires.ftc.teamcode.Core.Util.Algorithm.SplineGenerator.BezierSpline;
+import org.firstinspires.ftc.teamcode.Core.Util.Algorithm.SplineGenerator.CubicBezierCurve;
+import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
+import org.firstinspires.ftc.teamcode.Core.Util.Math.Vector;
 
 /**
  * Tunes the PID that closes the END of an LQR spline, the part the feedforward cannot reach.

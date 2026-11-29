@@ -1,9 +1,9 @@
 package org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Tuning;
 
-import static org.firstinspires.ftc.teamcode.core.Util.utils.Constants.DRIVE_REFERENCE_VOLTAGE;
-import static org.firstinspires.ftc.teamcode.core.Util.utils.Constants.MecanumChassisConstants.minPowerToOvercomeKineticFriction;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.DRIVE_REFERENCE_VOLTAGE;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.MecanumChassisConstants.minPowerToOvercomeKineticFriction;
 
-import org.firstinspires.ftc.teamcode.core.Util.Algorithm.DrivePhysics;
+import org.firstinspires.ftc.teamcode.Core.Util.Algorithm.DrivePhysics;
 import org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Support.DriveModelFit;
 import org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Support.ControlLoopTiming;
 import com.acmerobotics.dashboard.FtcDashboard;
@@ -15,9 +15,9 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-import org.firstinspires.ftc.teamcode.core.Modules.DriveModule.Follower.SpeediDrive;
-import org.firstinspires.ftc.teamcode.core.Util.Math.Pose;
-import org.firstinspires.ftc.teamcode.core.Util.Math.Vector;
+import org.firstinspires.ftc.teamcode.Core.Modules.DriveModule.Follower.SpeediDrive;
+import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
+import org.firstinspires.ftc.teamcode.Core.Util.Math.Vector;
 
 /**
  * Measures the feedforward drive model used by the LQR spline follower:
