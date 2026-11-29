@@ -11,8 +11,6 @@ public class AsymmetricMotionProfiler {
     public double initialPosition, finalPosition;
     ElapsedTime timer = new ElapsedTime();
 
-    private double position, velocity, signedVelocity;
-
     public AsymmetricMotionProfiler(double maxVelocity, double acceleration, double deceleration) {
         this.maxVelocity = maxVelocity;
         this.acceleration = acceleration;

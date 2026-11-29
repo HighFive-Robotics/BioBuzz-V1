@@ -67,6 +67,12 @@ public class IntakeTest extends LinearOpMode {
             }
 
             intake.update();
+            telemetry.addData("BreakBeam Up: ", intake.breakBeamUp);
+            telemetry.addData("BreakBeam Down: ", intake.breakBeamUp);
+            telemetry.addData("Positive Up: ", intake.PollenUp);
+            telemetry.addData("Positive Down: ", intake.PollenDown);
+            telemetry.addData("Is Full: ", intake.isFull);
+            telemetry.update();
         }
     }
 }

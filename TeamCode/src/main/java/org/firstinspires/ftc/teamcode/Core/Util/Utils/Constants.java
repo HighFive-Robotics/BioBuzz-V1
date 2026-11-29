@@ -345,6 +345,10 @@ public class Constants {
     }
 
     public static class IntakeConstants {
+
+        public static double safetyPercentage = 75; // %
+        public static double sensorTime = 300; //in ms
+
         @Config
         public static class ArmIntake {
             public static double collectPose = 0.87;

@@ -9,6 +9,8 @@ import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeCon
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.reversePower;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.waitPower;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.PTOPositions.uncoupledPose;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.safetyPercentage;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.sensorTime;
 
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
@@ -29,6 +31,9 @@ public class Intake implements Module {
     public DigitalChannel breakBeamDown, breakBeamUp;
     public Powers Power = Powers.Wait;
     double power = 0;
+    private int readsUp = 0, readsDown = 0, positivesUp = 0, positivesDown = 0;
+    double positivePercentageUp = 0, positivePercentageDown = 0;
+    public boolean PollenUp = false, PollenDown = false, isFull = false;
 
     public enum Powers{
         Collect,
@@ -106,8 +111,35 @@ public class Intake implements Module {
         return power;
     }
 
+    public void updateSensors(){
+        if(sensorTime >= timer.milliseconds()){
+            readsUp++;
+            if(breakBeamUp.getState()){
+                positivesUp++;
+            }
+            readsDown++;
+            if(breakBeamDown.getState()){
+                positivesDown++;
+            }
+        } else {
+            timer.reset();
+
+            positivePercentageUp = (double) positivesUp / readsUp * 100;
+            readsUp = 0;
+            positivesUp = 0;
+            PollenUp = positivePercentageUp >= safetyPercentage;
+
+            positivePercentageDown = (double) positivesDown / readsDown * 100;
+            readsDown = 0;
+            positivesDown = 0;
+            PollenDown = positivePercentageDown >= safetyPercentage;
+            isFull = PollenUp && PollenDown;
+        }
+    }
+
     @Override
     public void update() {
+        updateSensors();
         intakeMotor.update();
         pto.update();
         blocker.update();

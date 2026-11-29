@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.Core.Util.Utils;
 
 public class Globals {
     public static boolean isAuto = true;
-    public static boolean isSampleAuto = false;
     public static double voltage = 12.0;//always a usable value, see setVoltage
     public static double lastVoltageReading = Double.NaN;
     public static boolean lastVoltageReadingValid = false;
