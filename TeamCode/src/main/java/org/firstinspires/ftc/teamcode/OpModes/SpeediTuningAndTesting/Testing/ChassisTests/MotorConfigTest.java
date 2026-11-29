@@ -17,12 +17,26 @@ public class MotorConfigTest extends LinearOpMode {
 
         while (opModeIsActive()) {
             for (int i = 0; i < 4 && opModeIsActive(); i++) {
-                telemetry.addLine(drive.motors.motors.get(i).name + " should be moving forward");
+                telemetry.addLine(motorName(i) + " should be moving forward");
                 telemetry.update();
                 drive.motors.motors.get(i).setPowerForced(1);
                 sleep(5000);
                 drive.motors.motors.get(i).setPowerForced(0);
             }
         }
+    }
+
+    public String motorName(int number) {
+        switch (number) {
+            case 0:
+                return "LFM";
+            case 1:
+                return "LBM";
+            case 2:
+                return "RFM";
+            case 3:
+                return "RBM";
+        }
+        return "";
     }
 }

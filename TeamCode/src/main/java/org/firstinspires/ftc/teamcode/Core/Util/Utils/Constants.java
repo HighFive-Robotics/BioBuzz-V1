@@ -64,10 +64,10 @@ public class Constants {
         // ---- Step 1: motor directions -----------------------------------------------------------
         // FILL IN from "MotorConfigTest": flip the flag of any wheel that spins backwards there.
         // Then drive by hand: if a positive turn goes counter-clockwise, flip shouldReverseHeadingPower.
-        public static boolean shouldReverseLeftForwardMotor = true;
-        public static boolean shouldReverseRightForwardMotor = false;
-        public static boolean shouldReverseLeftBackMotor = true;
-        public static boolean shouldReverseRightBackMotor = false;
+        public static boolean shouldReverseLeftForwardMotor = false;
+        public static boolean shouldReverseRightForwardMotor = true;
+        public static boolean shouldReverseLeftBackMotor = false;
+        public static boolean shouldReverseRightBackMotor = true;
         public static boolean shouldReverseHeadingPower = false;
 
         // ---- Step 3: GoToPoint friction ---------------------------------------------------------
@@ -347,14 +347,14 @@ public class Constants {
     public static class IntakeConstants {
         @Config
         public static class ArmIntake {
-            public static double collectPose = 0.15;
-            public static double waitPose = 0.85;
+            public static double collectPose = 0.87;
+            public static double waitPose = 0.2;
         }
 
         @Config
         public static class IntakePowers {
             public static double collectPower = 1;
-            public static double antiControlPower = -0.2;
+            public static double antiControlPower = 0.7;
             public static double reversePower = -1;
             public static double waitPower = 0;
         }
@@ -367,8 +367,8 @@ public class Constants {
 
         @Config
         public static class BlockerPositions {
-            public static double openPose = 0.35;
-            public static double closedPose = 0.1;
+            public static double openPose = 0.1;
+            public static double closedPose = 0.35;
         }
     }
 }

@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Testing.RobotTests;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Core.Modules.DriveModule.Follower.SpeediDrive;
 import org.firstinspires.ftc.teamcode.Core.Modules.Intake.ArmFlower;
@@ -9,6 +10,7 @@ import org.firstinspires.ftc.teamcode.Core.Modules.Intake.Intake;
 import org.firstinspires.ftc.teamcode.Core.Modules.Intake.Pto;
 import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
 
+@TeleOp
 public class IntakeTest extends LinearOpMode {
 
     SpeediDrive drive;
@@ -26,16 +28,18 @@ public class IntakeTest extends LinearOpMode {
             drive.drive(gamepad1);
 
             if(gamepad1.rightBumperWasPressed()){
-                intake.setPower(Intake.Powers.Collect);
-            }
-            if(gamepad1.rightBumperWasPressed() && intake.Power == Intake.Powers.Collect){
-                intake.setPower(Intake.Powers.Wait);
+                if(intake.Power == Intake.Powers.Collect){
+                    intake.setPower(Intake.Powers.Wait);
+                } else {
+                    intake.setPower(Intake.Powers.Collect);
+                }
             }
             if(gamepad1.leftBumperWasPressed()){
-                intake.setPower(Intake.Powers.Reverse);
-            }
-            if(gamepad1.leftBumperWasPressed() && intake.Power == Intake.Powers.Reverse){
-                intake.setPower(Intake.Powers.Wait);
+                if(intake.Power == Intake.Powers.Reverse){
+                    intake.setPower(Intake.Powers.Wait);
+                } else {
+                    intake.setPower(Intake.Powers.Reverse);
+                }
             }
 
             if(gamepad1.crossWasPressed()){

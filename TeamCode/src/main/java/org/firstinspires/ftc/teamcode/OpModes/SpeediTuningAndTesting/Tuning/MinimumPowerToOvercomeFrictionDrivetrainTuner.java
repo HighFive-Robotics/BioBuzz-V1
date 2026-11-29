@@ -50,7 +50,7 @@ public class MinimumPowerToOvercomeFrictionDrivetrainTuner extends LinearOpMode 
                         minPowersToOvercomeFriction[i] = j;
                         break;
                     }
-                    telemetry.addData(drive.motors.motors.get(i).name + " current power: ", j);
+                    telemetry.addData(motorName(i) + " current power: ", j);
                     telemetry.update();
                 }
 
@@ -65,16 +65,30 @@ public class MinimumPowerToOvercomeFrictionDrivetrainTuner extends LinearOpMode 
                 }
             }
 
-            telemetry.addData(drive.motors.motors.get(i).name + " AVERAGE min power at 13V", sums[i] / iterations + "");
+            telemetry.addData(motorName(i)+ " AVERAGE min power at 13V", sums[i] / iterations + "");
             telemetry.update();
         }
 
         while (opModeIsActive()) {
             for (int i = 0; i < 4 && opModeIsActive(); i++) {
-                telemetry.addData(drive.motors.motors.get(i).name + " raw duty: ", sumsV[i] / iterations);
-                telemetry.addData(drive.motors.motors.get(i).name + " min power at 13V: ", sums[i] / iterations);
+                telemetry.addData(motorName(i) + " raw duty: ", sumsV[i] / iterations);
+                telemetry.addData(motorName(i) + " min power at 13V: ", sums[i] / iterations);
             }
             telemetry.update();
         }
+    }
+
+    public String motorName(int number) {
+        switch (number) {
+            case 0:
+                return "LFM";
+            case 1:
+                return "LBM";
+            case 2:
+                return "RFM";
+            case 3:
+                return "RBM";
+        }
+        return "";
     }
 }

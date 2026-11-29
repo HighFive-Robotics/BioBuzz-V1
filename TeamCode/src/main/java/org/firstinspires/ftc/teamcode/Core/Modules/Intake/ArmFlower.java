@@ -16,8 +16,8 @@ public class ArmFlower extends HighModule {
     public HighServo armServoLeft, armServoRight;
     public States state = States.None;
     private double target;
-    private final double [] motionProfileCoefficientsGoingDown = {6, 6, 2};
-    private final double [] motionProfileCoefficientsGoingUp = {5, 5, 3};
+    private final double [] motionProfileCoefficientsGoingDown = {10, 6, 1};
+    private final double [] motionProfileCoefficientsGoingUp = {10, 5, 1.5};
 
     public enum States {
         Collect,
