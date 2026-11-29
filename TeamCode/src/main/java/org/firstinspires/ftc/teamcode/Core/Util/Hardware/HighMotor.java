@@ -19,7 +19,7 @@ public class HighMotor {
 
     public RunMode runMode = RunMode.Standard;
     public DcMotorEx motor;
-    private double lastPower = -2, power;
+    private double lastPower = 0, power;
     public double multiplier = 1.0;
     private final double epsilon = 1e-5;
     private double minPowerToOvercomeStaticFriction = 0.0;
@@ -92,11 +92,7 @@ public class HighMotor {
         double coefficientPowerDistribution = (System.currentTimeMillis() > SWITCH_FROM_STATIC_TO_KINETIC_FRICTION + lastZeroTime ? minPowerToOvercomeKineticFriction : minPowerToOvercomeStaticFriction) * (DRIVE_REFERENCE_VOLTAGE / Globals.voltage);
         power *= (1 - coefficientPowerDistribution);
         power = power + coefficientPowerDistribution * Math.signum(power);
-        if(lastPower == -2){
-            power = power * k + this.power * (1 - k);
-        } else {
-            power = power * k + this.lastPower * (1 - k);
-        }
+        power = power * k + this.lastPower * (1 - k);
         this.power = Range.clip(power, -1.0, 1.0);
     }
 
