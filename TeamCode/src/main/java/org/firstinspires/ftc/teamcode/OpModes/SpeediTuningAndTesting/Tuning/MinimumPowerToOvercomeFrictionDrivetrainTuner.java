@@ -43,7 +43,7 @@ public class MinimumPowerToOvercomeFrictionDrivetrainTuner extends LinearOpMode 
                 long start = System.currentTimeMillis();
                 for (double j = 0; j < 1 && opModeIsActive(); j = (double) (System.currentTimeMillis() - start) / (15000.0)) {
                     drive.update();
-                    drive.motors.motors.get(i).setTargetPower(j);
+                    drive.motors.motors.get(i).setPowerCompensated(j);
 
                     robotPose = drive.getLocalizerInstance().getPoseEstimate();
                     if (Math.abs(robotPose.getX(DistanceUnit.CM)) > 1 || Math.abs(robotPose.getY(DistanceUnit.CM)) > 1 || Math.abs(robotPose.getHeading(AngleUnit.RADIANS)) > Math.toRadians(1.3)) {
@@ -54,7 +54,7 @@ public class MinimumPowerToOvercomeFrictionDrivetrainTuner extends LinearOpMode 
                     telemetry.update();
                 }
 
-                drive.motors.motors.get(i).setTargetPower(0.0);
+                drive.motors.motors.get(i).setPowerCompensated(0.0);
 
                 sums[i] += minPowersToOvercomeFriction[i] * (Globals.voltage / DRIVE_REFERENCE_VOLTAGE);
                 sumsV[i] += minPowersToOvercomeFriction[i];

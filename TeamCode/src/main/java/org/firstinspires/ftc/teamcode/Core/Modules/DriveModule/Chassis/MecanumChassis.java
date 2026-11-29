@@ -19,7 +19,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Core.Modules.Module;
-import org.firstinspires.ftc.teamcode.Core.Util.Hardware.CoolMotor;
+import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighMotor;
 import org.firstinspires.ftc.teamcode.Core.Util.Math.Vector;
 import org.firstinspires.ftc.teamcode.Core.Util.Utils.Globals;
 
@@ -27,8 +27,8 @@ import java.util.Arrays;
 import java.util.List;
 
 public class MecanumChassis implements Module {
-    public CoolMotor LFM, RFM, RBM, LBM;
-    public List<CoolMotor> motors;
+    public HighMotor LFM, RFM, RBM, LBM;
+    public List<HighMotor> motors;
     ElapsedTime voltageTimer = new ElapsedTime();
     HardwareMap hardwareMap;
     boolean brake;
@@ -39,10 +39,10 @@ public class MecanumChassis implements Module {
     public MecanumChassis(HardwareMap hardwareMap, boolean brake) {
         this.brake = brake;
         this.hardwareMap = hardwareMap;
-        LFM = new CoolMotor(hardwareMap.get(DcMotorEx.class, leftFrontMotorName), "left front motor");
-        LBM = new CoolMotor(hardwareMap.get(DcMotorEx.class, leftBackMotorName), "left back motor");
-        RFM = new CoolMotor(hardwareMap.get(DcMotorEx.class, rightFrontMotorName), "right front motor");
-        RBM = new CoolMotor(hardwareMap.get(DcMotorEx.class, rightBackMotorName), "right back motor");
+        LFM = new HighMotor(hardwareMap.get(DcMotorEx.class, leftFrontMotorName), 1);
+        LBM = new HighMotor(hardwareMap.get(DcMotorEx.class, leftBackMotorName), 1);
+        RFM = new HighMotor(hardwareMap.get(DcMotorEx.class, rightFrontMotorName), 1);
+        RBM = new HighMotor(hardwareMap.get(DcMotorEx.class, rightBackMotorName), 1);
         //Set BOTH ways round, never just one: leaving the behaviour unset left it at whatever the SDK or
         //the robot configuration happened to default to, so the glide the robot actually made once the
         //power was cut was never guaranteed to be the glide the deceleration constants were measured
@@ -111,7 +111,7 @@ public class MecanumChassis implements Module {
         }
 
         for (int i = 0; i < 4; i++)
-            motors.get(i).setTargetPowerSmooth(wheelSpeeds[i]);
+            motors.get(i).setPowerCompensatedSmooth(wheelSpeeds[i]);
     }
 
     public void setMotorPower(Vector input) {
@@ -130,7 +130,7 @@ public class MecanumChassis implements Module {
                 wheelSpeeds[i] = (wheelSpeeds[i] / max) * maxPower;
 
         for (int i = 0; i < 4; i++)
-            motors.get(i).setTargetPower(wheelSpeeds[i]);
+            motors.get(i).setPowerCompensated(wheelSpeeds[i]);
     }
 
     private double headingPower(Vector input) {
@@ -148,7 +148,7 @@ public class MecanumChassis implements Module {
         if (motors.get(0).getMinimumPowerToOvercomeKineticFriction() == 0.0)
             return;
 
-        for (CoolMotor m : motors) {
+        for (HighMotor m : motors) {
             m.setMinimumPowerToOvercomeStaticFriction(0.0);
             m.setMinimumPowerToOvercomeKineticFriction(0.0);
         }
@@ -176,7 +176,7 @@ public class MecanumChassis implements Module {
             voltageTimer.reset();
         }
 
-        for (CoolMotor m : motors) {
+        for (HighMotor m : motors) {
             m.update();
         }
     }

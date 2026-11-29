@@ -92,7 +92,7 @@ public class HighServo {
     }
 
     /**
-     * This method is called to set the initial position on the servo.
+     * This method is called to set the initial position on the servo in constructors.
      * For MotionProfiler and Standard runModes we set the init position.
      * For the ContinuousRotation runMode we don't set any power for init.
      *
