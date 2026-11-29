@@ -2,7 +2,9 @@ package org.firstinspires.ftc.teamcode.Core.Util.Hardware;
 
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.ServoImplEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
@@ -58,6 +60,9 @@ public class HighServo {
     public HighServo(Servo servo, RunMode runMode, double initialPosition, boolean isAuto) {
         this.servo = servo;
         this.runMode = runMode;
+        if (servo instanceof ServoImplEx) {
+            ((ServoImplEx) servo).setPwmRange(new PwmControl.PwmRange(500, 2500));
+        }
         if (runMode == RunMode.MotionProfiler) {
             initialPosition = Range.clip(initialPosition, 0, 1);
             lastPosition = initialPosition;
@@ -83,6 +88,9 @@ public class HighServo {
         this.analogInput = analogInput;
         useAnalogInput = true;
         this.runMode = runMode;
+        if (servo instanceof ServoImplEx) {
+            ((ServoImplEx) servo).setPwmRange(new PwmControl.PwmRange(500, 2500));
+        }
         if (runMode == RunMode.MotionProfiler) {
             initialPosition = Range.clip(initialPosition, 0, 1);
             lastPosition = initialPosition;
