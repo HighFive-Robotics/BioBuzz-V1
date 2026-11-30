@@ -12,9 +12,9 @@ import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighServo;
 
 public class Blocker extends HighModule {
 
-    public HighServo blocker;
-    public States state = States.None;
-    double target;
+    private final HighServo blocker;
+    private States state = States.None;
+    private double target;
 
     public enum States{
         Open,
@@ -79,6 +79,10 @@ public class Blocker extends HighModule {
 
     public void start() {
         blocker.start();
+    }
+
+    public HighServo getServo() {
+        return blocker;
     }
 
     @Override

@@ -12,6 +12,7 @@ import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeCo
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.maxAccelerationRpmS;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.motorReversed;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.ticksPerMotorRev;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.tolerance;
 
 import org.firstinspires.ftc.teamcode.Core.Modules.Module;
 import org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants;
@@ -29,9 +30,9 @@ import org.firstinspires.ftc.teamcode.Core.Util.Math.Interpolation;
 
 public class Flywheel implements Module {
 
-    public final HighMotor motor;
-    public final HighEncoder encoder;
-    public final VelocityPID pid = new VelocityPID(kP, kI, kD, kS, kV, kA, maxAccelerationRpmS);
+    private final HighMotor motor;
+    private final HighEncoder encoder;
+    private final VelocityPID pid = new VelocityPID(kP, kI, kD, kS, kV, kA, maxAccelerationRpmS);
     private double targetRpm = 0, rpm = 0;
 
     public Flywheel(HardwareMap hardwareMap) {
@@ -67,6 +68,7 @@ public class Flywheel implements Module {
         pid.setKPID(new double[]{kP, kI, kD});
         pid.setKFF(new double[]{kS, kV, kA});
         pid.setMaxAcceleration(maxAccelerationRpmS);
+        pid.setTolerance(tolerance);
         return pid.calculate(rpm, targetRpm);
     }
 

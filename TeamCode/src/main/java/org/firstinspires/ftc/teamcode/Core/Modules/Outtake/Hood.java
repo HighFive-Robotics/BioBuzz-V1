@@ -66,6 +66,10 @@ public class Hood implements Module {
         return servo.atTarget;
     }
 
+    public void start() {
+        servo.start();
+    }
+
     @Override
     public void update() {
         servo.update();

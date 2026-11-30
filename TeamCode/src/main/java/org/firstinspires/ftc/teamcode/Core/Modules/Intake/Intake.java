@@ -20,6 +20,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Core.Modules.Module;
 import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighMotor;
+import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighServo;
 import org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants;
 
 public class Intake implements Module {
@@ -30,8 +31,8 @@ public class Intake implements Module {
     public ArmFlower armFlower;
     public HighMotor intakeMotor;
     public DigitalChannel breakBeamDown, breakBeamUp;
-    public Powers Power = Powers.Wait;
-    public States state = States.Wait;
+    private Powers Power = Powers.Wait;
+    private States state = States.Wait;
     private double power = 0;
     private int reads = 0, positivesUp = 0, positivesDown = 0;
     private double positivePercentageUp = 0, positivePercentageDown = 0;

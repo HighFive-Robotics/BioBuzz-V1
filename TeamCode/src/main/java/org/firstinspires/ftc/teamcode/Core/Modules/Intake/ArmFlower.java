@@ -13,8 +13,8 @@ import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighServo;
 
 public class ArmFlower extends HighModule {
 
-    public HighServo armServoLeft, armServoRight;
-    public States state = States.None;
+    private final HighServo armServoLeft, armServoRight;
+    private States state = States.None;
     private double target;
     private final double [] motionProfileCoefficientsGoingDown = {10, 6, 1};
     private final double [] motionProfileCoefficientsGoingUp = {10, 5, 1.5};
@@ -84,6 +84,14 @@ public class ArmFlower extends HighModule {
 
     public States getState() {
         return state;
+    }
+
+    public HighServo getServoLeft() {
+        return armServoLeft;
+    }
+
+    public HighServo getServoRight() {
+        return armServoRight;
     }
 
     public void start() {

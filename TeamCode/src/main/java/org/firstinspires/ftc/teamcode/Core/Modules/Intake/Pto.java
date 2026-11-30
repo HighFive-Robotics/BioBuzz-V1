@@ -12,8 +12,8 @@ import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighServo;
 
 public class Pto extends HighModule {
 
-    public HighServo ptoServo;
-    public States state = States.None;
+    private final HighServo ptoServo;
+    private States state = States.None;
     double target;
 
     public enum States{
@@ -75,6 +75,10 @@ public class Pto extends HighModule {
 
     public States getState() {
         return state;
+    }
+
+    public HighServo getServo() {
+        return ptoServo;
     }
 
     public void start() {

@@ -404,8 +404,9 @@ public class Constants {
             public static double kI = 0.0;
             public static double kD = 0.0;
             public static double maxAccelerationRpmS = 1.0e6;
+            public static double tolerance = 40;
 
-            /*public static double readyTolerance = 40;
+            /*
             public static double shotDropFraction = 0.03;
             public static double maxSpeedFraction = 0.95;
             public static double manualRpmMultiplier = 1.0;*/
