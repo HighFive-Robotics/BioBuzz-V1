@@ -16,7 +16,7 @@ public class VelocityPID {
 
     private double rampedTargetRpm;
 
-    private double minIntegral = -200, maxIntegral = 200;
+    private double minIntegral = -1, maxIntegral = 1;
 
     private double lastTime, deltaTime;
 

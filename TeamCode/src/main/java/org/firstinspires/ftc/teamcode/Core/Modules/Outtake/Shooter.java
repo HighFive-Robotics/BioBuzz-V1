@@ -7,6 +7,10 @@ public class Shooter implements Module {
     public Hood hood;
     public Flywheel flywheel;
 
+    public Shooter(){
+
+    }
+
     @Override
     public void update() {
 

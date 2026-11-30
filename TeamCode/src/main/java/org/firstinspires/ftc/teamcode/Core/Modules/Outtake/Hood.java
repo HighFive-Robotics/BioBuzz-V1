@@ -25,7 +25,7 @@ public class Hood implements Module {
 
     public Hood(HardwareMap hardwareMap, double initPosition, boolean isAuto) {
         servo = new HighServo(hardwareMap.get(Servo.class, Constants.DeviceNames.hoodServoName),
-                HighServo.RunMode.Standard, initPosition, true);
+                HighServo.RunMode.Standard, initPosition, isAuto);
         targetPosition = initPosition;
         targetDegree = degreeToServoPosition(initPosition);
     }

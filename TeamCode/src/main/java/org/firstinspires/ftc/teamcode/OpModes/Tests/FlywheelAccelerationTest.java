@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Testing.RobotTests;
+package org.firstinspires.ftc.teamcode.OpModes.Tests;
 
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.DeviceNames.flywheelMotorName;
 
@@ -24,7 +24,7 @@ public class FlywheelAccelerationTest extends LinearOpMode {
     public static double testPower = 1.0;        // full power gives the motor's limit
     public static double runSeconds = 0.5;       // minimum spin-up time before a plateau may end the test
     public static double lookbackSeconds = 0.25; // compare the speed now with the speed this long ago
-    public static double thresholdPlateau = 45;  // RPM gained in lookbackSeconds below which the speed is flat
+    public static double thresholdPlateau = 10;  // RPM gained in lookbackSeconds below which the speed is flat
     public static double maxSeconds = 10;         // safety stop if the speed never flattens
     public static double windowSeconds = 0.1;    // slope window: smooths the 28-count encoder noise
     public static double margin = 0.9;           // leave ~10% of the available acceleration to the P term
@@ -54,7 +54,7 @@ public class FlywheelAccelerationTest extends LinearOpMode {
         while (opModeIsActive()) {
             for (LynxModule hub : hubs) hub.clearBulkCache();
             double now = timer.seconds();
-            double rpm = motor.getVelocity() / 28 * 60;
+            double rpm = -motor.getVelocity() / 28 * 60;
             samples.add(new double[]{now, rpm});
 
             double pastRpm = Double.NaN;
@@ -64,7 +64,7 @@ public class FlywheelAccelerationTest extends LinearOpMode {
                     break;
                 }
             }
-            if (now > runSeconds && !Double.isNaN(pastRpm) && rpm - pastRpm < thresholdPlateau) {
+            if (now > runSeconds && !Double.isNaN(pastRpm) && Math.abs(rpm - pastRpm) < thresholdPlateau) {
                 stopReason = "speed plateaued";
                 break;
             }
@@ -72,7 +72,7 @@ public class FlywheelAccelerationTest extends LinearOpMode {
                 stopReason = "safety time limit (no plateau)";
                 break;
             }
-            if(gamepad1.bWasPressed()){
+            if (gamepad1.bWasPressed()) {
                 break;
             }
         }
@@ -100,11 +100,11 @@ public class FlywheelAccelerationTest extends LinearOpMode {
     }
 
     /**
-     *  Least-squares slope of rpm over time for the samples inside [from, to].
-     *  n is the number of samples
-     *  st is the sum of times
-     *  stt is the sum of times^2
-     *  stv is the sum of times * velocities
+     * Least-squares slope of rpm over time for the samples inside [from, to].
+     * n is the number of samples
+     * st is the sum of times
+     * stt is the sum of times^2
+     * stv is the sum of times * velocities
      */
     private static double slope(List<double[]> s, double from, double to) {
         double n = 0, st = 0, sv = 0, stt = 0, stv = 0;

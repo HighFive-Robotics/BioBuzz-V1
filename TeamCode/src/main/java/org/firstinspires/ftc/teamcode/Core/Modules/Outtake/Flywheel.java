@@ -10,7 +10,6 @@ import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeCo
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.kS;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.kV;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.maxAccelerationRpmS;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.motorReversed;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.ticksPerMotorRev;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.tolerance;
 
@@ -37,12 +36,13 @@ public class Flywheel implements Module {
 
     public Flywheel(HardwareMap hardwareMap) {
         DcMotorEx lowMotor = hardwareMap.get(DcMotorEx.class, Constants.DeviceNames.flywheelMotorName);
-        lowMotor.setDirection(motorReversed ? DcMotorSimple.Direction.REVERSE : DcMotorSimple.Direction.FORWARD);
+        lowMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         lowMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         lowMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         lowMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         motor = new HighMotor(lowMotor);
         encoder = new HighEncoder(lowMotor);
+        encoder.setDirection(HighEncoder.Direction.FORWARD);
     }
 
     public static double rpmForDistance(double distance) {
@@ -73,7 +73,7 @@ public class Flywheel implements Module {
     }
 
     public double readRpm() {
-        return Math.abs(encoder.getRawVelocity()) / ticksPerMotorRev * 60;
+        return encoder.getRawVelocity() / ticksPerMotorRev * 60;
     }
 
     public boolean atTarget() {

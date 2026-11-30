@@ -58,6 +58,8 @@ public class Constants {
         public static String breakBeamNameDown = "BD";
         public static String hoodServoName = "H";
         public static String flywheelMotorName = "SM";
+        public static String turretServoName = "T";
+        public static String encoderTurretName = "ENCT";
         public static String pinPointName = "odo";
     }
 
@@ -346,6 +348,13 @@ public class Constants {
                 hPIDCoeff_SplineFollower = new PIDCoefficients(0.5, 0, 0.001);
     }
 
+    public enum Color{
+        Blue,
+        Red,
+        Yellow,
+        None
+    }
+
     public static class IntakeConstants {
 
         public static double safetyPercentage = 75; // %
@@ -379,10 +388,19 @@ public class Constants {
     }
 
     public static class OuttakeConstants{
+
+        @Config
+        public static class TurretConstants {
+            public static final double encoderResolution = 8192;
+            public static final double encoderResolutionHalf = 4096;
+            public static double ticksTolerance = 20;
+        }
+
         @Config
         public static class HoodConstants {
             public static double minHoodDeg = 12.5;
             public static double maxHoodDeg = 35.0;
+            public static double hoodTestAngle = 20;
             public static double servoPosAtMinHood = 0.05;
             public static double servoPosAtMaxHood = 0.626;
 
@@ -393,17 +411,17 @@ public class Constants {
 
         @Config
         public static class FlywheelConstants {
-            public static boolean motorReversed = true;
             public static double ticksPerMotorRev = 28;
+            public static double targetTest = 4500;
 
-            public static double kS = 0.1472;
-            public static double kV = 0.0001917;
-            public static double kA = 0.0001500;
+            public static double kS = 0.1;
+            public static double kV = 0.00018;
+            public static double kA = 0.00019;
 
-            public static double kP = 0.00;
+            public static double kP = 0.006;
             public static double kI = 0.0;
             public static double kD = 0.0;
-            public static double maxAccelerationRpmS = 1.0e6;
+            public static double maxAccelerationRpmS = 5150;// 5272 5181 5131 5477 5095  5154
             public static double tolerance = 40;
 
             /*

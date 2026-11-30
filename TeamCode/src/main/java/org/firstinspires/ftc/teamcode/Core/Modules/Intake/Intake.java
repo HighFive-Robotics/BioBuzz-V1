@@ -20,17 +20,16 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Core.Modules.Module;
 import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighMotor;
-import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighServo;
 import org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants;
 
 public class Intake implements Module {
 
-    public ElapsedTime timer = new ElapsedTime();
     public Pto pto;
     public Blocker blocker;
     public ArmFlower armFlower;
-    public HighMotor intakeMotor;
-    public DigitalChannel breakBeamDown, breakBeamUp;
+    private final ElapsedTime timer = new ElapsedTime();
+    private final HighMotor intakeMotor;
+    private final DigitalChannel breakBeamDown, breakBeamUp;
     private Powers Power = Powers.Wait;
     private States state = States.Wait;
     private double power = 0;
@@ -82,7 +81,7 @@ public class Intake implements Module {
                 break;
             case Transfer:
                 setPower(collectPower);
-                blocker.setState(Blocker.States.Open, 300);
+                blocker.setState(Blocker.States.Open, 0);
                 shouldStartTransfer = true;
                 break;
             case Wait:
@@ -191,6 +190,18 @@ public class Intake implements Module {
 
     public boolean isTransferReady(){
         return transferReady;
+    }
+
+    public HighMotor getMotor(){
+        return intakeMotor;
+    }
+
+    public DigitalChannel getBreakBeamUp(){
+        return breakBeamUp;
+    }
+
+    public DigitalChannel getBreakBeamDown(){
+        return breakBeamDown;
     }
 
     @Override
