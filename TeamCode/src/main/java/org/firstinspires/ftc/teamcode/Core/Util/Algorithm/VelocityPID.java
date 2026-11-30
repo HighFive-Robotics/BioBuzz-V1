@@ -1,53 +1,142 @@
 package org.firstinspires.ftc.teamcode.Core.Util.Algorithm;
 
+import com.qualcomm.robotcore.util.Range;
+
+import org.firstinspires.ftc.teamcode.Core.Util.Utils.Globals;
+
 public class VelocityPID {
 
     private double kP, kI, kD, kS, kV, kA;
     double[] kPID = {0,0,0}, kFF = {0,0,0};
-    double[] coefficients = {0,0,0,0,0,0};
-    private double maxAcceleration;
+    private double maxAcceleration = 0;
 
-    private double target, velocity;
+    private double target, velocity, tolerance = 45;
 
-    private double error, prevError;
+    private double error, errorAcceleration, totalError, prevError;
 
-    private double acceleration, remainingRpmChange = 0, rampedTargetRpm, step;
+    private double rampedTargetRpm;
 
-    private double minIntegral, maxIntegral;
+    private double minIntegral = -200, maxIntegral = 200;
 
     private double lastTime, deltaTime;
 
-    private double minOutput, maxOutput;
+    private double minOutput = -1, maxOutput = 1;
 
-    public VelocityPID(double kP, double kI, double kD, double kS, double kV, double kA) {
-        this(new double[]{kP, kI, kD}, new double[]{kS, kV, kA});
+    public VelocityPID(double kP, double kI, double kD, double kS, double kV, double kA, double maxAcceleration) {
+        this(new double[]{kP, kI, kD}, new double[]{kS, kV, kA}, maxAcceleration);
     }
 
-    public VelocityPID(double kP, double kI, double kD, double kS, double kV, double kA, double currentVelocity, double target) {
-        this(new double[]{kP, kI, kD}, new double[]{kS, kV, kA}, currentVelocity, target);
+    public VelocityPID(double kP, double kI, double kD, double kS, double kV, double kA, double currentVelocity, double target, double maxAcceleration) {
+        this(new double[]{kP, kI, kD}, new double[]{kS, kV, kA}, currentVelocity, target, maxAcceleration);
     }
 
-    public VelocityPID(double[] kPID, double[] kFF) {
-        this(kPID, kFF, 0, 0);
+    public VelocityPID(double[] kPID, double[] kFF, double maxAcceleration) {
+        this(kPID, kFF, 0, 0,maxAcceleration);
     }
 
-    public VelocityPID(double[] kPID, double[] kFF, double currentVelocity, double target) {
+    public VelocityPID(double[] kPID, double[] kFF, double currentVelocity, double target, double maxAcceleration) {
+        reset();
         setKPID(kPID);
         setKFF(kFF);
 
         velocity = currentVelocity;
-        target = this.target;
+        this.target = target;
+        rampedTargetRpm = target;
+        this.maxAcceleration = maxAcceleration;
+    }
 
-        minIntegral = -1.0;
-        maxIntegral = 1.0;
+    public void setTolerance(double tolerance) {
+        this.tolerance = tolerance;
+    }
 
-        resetTime();
+    public double getTolerance() {
+        return tolerance;
+    }
+
+    public void setTarget(double target) {
+        this.target = target;
+    }
+
+    public double getTarget() {
+        return target;
+    }
+
+    public double getRampedTargetRpm() {
+        return rampedTargetRpm;
     }
 
 
-    private void resetTime(){
+    public boolean atTarget() {
+        return Math.abs(target - velocity) <= tolerance;
+    }
+
+    public double getError() {
+        return target - velocity;
+    }
+
+    public double getErrorPID() {
+        return error;
+    }
+
+    public double calculate(){
+        return calculate(velocity);
+    }
+
+    public double calculate(double currentVelocity){
+        velocity = currentVelocity;
+        prevError = error;
+
+        double currentTime = (double) System.nanoTime() / 1E9;
+        if (lastTime == 0) lastTime = currentTime;
+        deltaTime = currentTime - lastTime;
+        lastTime = currentTime;
+
+        double remainingRpmChange = target - rampedTargetRpm;
+        double acceleration = 0;
+
+        if (Math.abs(deltaTime) > 1E-6) {
+            double step = Range.clip(remainingRpmChange, -maxAcceleration * deltaTime, maxAcceleration * deltaTime);
+            acceleration = step / deltaTime;
+            rampedTargetRpm += step;
+            error = rampedTargetRpm - velocity;
+            errorAcceleration = (error - prevError) / deltaTime;
+        } else {
+            error = rampedTargetRpm - velocity;
+            errorAcceleration = 0;
+        }
+
+        double feedforward = Math.signum(rampedTargetRpm) * kS + kV * rampedTargetRpm + kA * acceleration;
+        totalError += deltaTime * error;
+        totalError = totalError < minIntegral ? minIntegral : Math.min(maxIntegral, totalError);
+        double pid = kP * error + kD * errorAcceleration + kI * totalError;
+
+        return Range.clip((pid+feedforward) * 13 / Globals.voltage, minOutput,maxOutput);
+    }
+
+    public double calculate(double currentVelocity, double target){
+        setTarget(target);
+        return calculate(currentVelocity);
+    }
+
+    public void setMinMaxOutputs(double minOutput, double maxOutput){
+        this.minOutput = minOutput;
+        this.maxOutput = maxOutput;
+    }
+
+    public void setMaxAcceleration(double maxAcceleration){
+        this.maxAcceleration = maxAcceleration;
+    }
+
+    public double getMaxAcceleration(){
+        return maxAcceleration;
+    }
+
+    public void reset(){
         lastTime = 0;
         deltaTime = 0;
+        prevError = 0;
+        error = 0;
+        totalError = 0;
     }
 
     private void setKPID() {
@@ -61,15 +150,6 @@ public class VelocityPID {
         kA = kFF[2];
     }
 
-    private void setCoefficients() {
-        coefficients[0] = kPID[0];
-        coefficients[1] = kPID[1];
-        coefficients[2] = kPID[2];
-        coefficients[3] = kFF[0];
-        coefficients[4] = kFF[1];
-        coefficients[5] = kFF[2];
-    }
-
     public void setKPID(double[] kPID) {
         this.kPID = kPID;
         setKPID();
@@ -80,12 +160,30 @@ public class VelocityPID {
         setKFF();
     }
 
-    public void setP(double kP) { kP = this.kP; }
-    public void setI(double kI) { kI = this.kI; }
-    public void setD(double kD) { kD = this.kD; }
-    public void setkS(double kS) { kS = this.kS; }
-    public void setkV(double kV) { kV = this.kV; }
-    public void setkA(double kA) { kA = this.kA; }
+    public void setP(double kP) {
+        this.kP = kP;
+        kPID[0] = kP;
+    }
+    public void setI(double kI) {
+        this.kI = kI;
+        kPID[1] = kI;
+    }
+    public void setD(double kD) {
+        this.kD = kD;
+        kPID[2] = kD;
+    }
+    public void setkS(double kS) {
+        this.kS = kS;
+        kFF[0] = kS;
+    }
+    public void setkV(double kV) {
+        this.kV = kV;
+        kFF[1] = kV;
+    }
+    public void setkA(double kA) {
+        this.kA = kA;
+        kFF[2] = kA;
+    }
 
     public double getP() { return kP; }
     public double getI() { return kI; }
