@@ -28,17 +28,17 @@ public class IntakeTest extends LinearOpMode {
             drive.drive(gamepad1);
 
             if(gamepad1.rightBumperWasPressed()){
-                if(intake.Power == Intake.Powers.Collect){
-                    intake.setPower(Intake.Powers.Wait);
+                if(intake.getState() == Intake.States.Collect){
+                    intake.setStates(Intake.States.Wait);
                 } else {
-                    intake.setPower(Intake.Powers.Collect);
+                    intake.setStates(Intake.States.Collect);
                 }
             }
             if(gamepad1.leftBumperWasPressed()){
-                if(intake.Power == Intake.Powers.Reverse){
-                    intake.setPower(Intake.Powers.Wait);
+                if(intake.getState() == Intake.States.Reverse){
+                    intake.setStates(Intake.States.Wait);
                 } else {
-                    intake.setPower(Intake.Powers.Reverse);
+                    intake.setStates(Intake.States.Reverse);
                 }
             }
 
@@ -67,11 +67,7 @@ public class IntakeTest extends LinearOpMode {
             }
 
             intake.update();
-            telemetry.addData("BreakBeam Up: ", intake.breakBeamUp);
-            telemetry.addData("BreakBeam Down: ", intake.breakBeamUp);
-            telemetry.addData("Positive Up: ", intake.PollenUp);
-            telemetry.addData("Positive Down: ", intake.PollenDown);
-            telemetry.addData("Is Full: ", intake.isFull);
+            drive.update();
             telemetry.update();
         }
     }

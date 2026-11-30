@@ -17,23 +17,26 @@ import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Core.Modules.Module;
 import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighMotor;
 import org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants;
 
 public class Intake implements Module {
 
-    ElapsedTime timer = new ElapsedTime();
+    public ElapsedTime timer = new ElapsedTime();
     public Pto pto;
     public Blocker blocker;
     public ArmFlower armFlower;
     public HighMotor intakeMotor;
     public DigitalChannel breakBeamDown, breakBeamUp;
     public Powers Power = Powers.Wait;
-    double power = 0;
-    private int readsUp = 0, readsDown = 0, positivesUp = 0, positivesDown = 0;
-    double positivePercentageUp = 0, positivePercentageDown = 0;
-    public boolean PollenUp = false, PollenDown = false, isFull = false;
+    public States state = States.Wait;
+    private double power = 0;
+    private int reads = 0, positivesUp = 0, positivesDown = 0;
+    private double positivePercentageUp = 0, positivePercentageDown = 0;
+    private boolean PollenUp = false, PollenDown = false, isFull = false;
+    private boolean transferReady = false, shouldStartTransfer = false;
 
     public enum Powers{
         Collect,
@@ -42,12 +45,19 @@ public class Intake implements Module {
         Reverse,
     }
 
+    public enum States{
+        Collect,
+        Transfer,
+        Wait,
+        Reverse,
+    }
+
     public Intake(HardwareMap hwMap, boolean isAuto){
         intakeMotor = new HighMotor(hwMap.get(DcMotorEx.class, Constants.DeviceNames.intakeMotorName), 1);
 
         pto = new Pto(hwMap, uncoupledPose, isAuto);
-        blocker = new Blocker(hwMap, closedPose,isAuto);
-        armFlower = new ArmFlower(hwMap, waitPose,isAuto);
+        blocker = new Blocker(hwMap, closedPose, isAuto);
+        armFlower = new ArmFlower(hwMap, waitPose, isAuto);
 
         breakBeamUp = hwMap.get(DigitalChannel.class, breakBeamNameUp);
         breakBeamUp.setMode(DigitalChannel.Mode.INPUT);
@@ -59,6 +69,36 @@ public class Intake implements Module {
         pto.start();
         blocker.start();
         armFlower.start();
+    }
+
+    public void setStates(States state) {
+        this.state = state;
+        switch(state){
+            case Collect:
+                pto.setState(Pto.States.Uncoupled);
+                blocker.setState(Blocker.States.Closed);
+                setPower(collectPower);
+                break;
+            case Transfer:
+                setPower(collectPower);
+                blocker.setState(Blocker.States.Open, 300);
+                shouldStartTransfer = true;
+                break;
+            case Wait:
+                pto.setState(Pto.States.Uncoupled);
+                blocker.setState(Blocker.States.Closed);
+                setPower(waitPower);
+                break;
+            case Reverse:
+                pto.setState(Pto.States.Uncoupled);
+                blocker.setState(Blocker.States.Closed);
+                setPower(reversePower);
+                break;
+        }
+    }
+
+    public States getState(){
+        return state;
     }
 
     public void setPower(Powers power) {
@@ -113,32 +153,65 @@ public class Intake implements Module {
 
     public void updateSensors(){
         if(sensorTime >= timer.milliseconds()){
-            readsUp++;
+            reads++;
             if(breakBeamUp.getState()){
                 positivesUp++;
             }
-            readsDown++;
             if(breakBeamDown.getState()){
                 positivesDown++;
             }
         } else {
             timer.reset();
-
-            positivePercentageUp = (double) positivesUp / readsUp * 100;
-            readsUp = 0;
+            positivePercentageUp = (double) positivesUp / reads * 100;
             positivesUp = 0;
             PollenUp = positivePercentageUp >= safetyPercentage;
 
-            positivePercentageDown = (double) positivesDown / readsDown * 100;
-            readsDown = 0;
+            positivePercentageDown = (double) positivesDown / reads * 100;
+            reads = 0;
             positivesDown = 0;
             PollenDown = positivePercentageDown >= safetyPercentage;
             isFull = PollenUp && PollenDown;
         }
     }
 
+    public void telemetry(Telemetry telemetry){
+        telemetry.addData("BreakBeam Up: ", breakBeamUp);
+        telemetry.addData("BreakBeam Down: ", breakBeamUp);
+        telemetry.addData("Percentage Up: ", positivePercentageUp);
+        telemetry.addData("Percentage Down: ", positivePercentageDown);
+        telemetry.addData("Positive Up: ", PollenUp);
+        telemetry.addData("Positive Down: ", PollenDown);
+        telemetry.addData("Is Full: ", isFull);
+    }
+
+    public boolean isFull(){
+        return isFull;
+    }
+
+    public boolean isTransferReady(){
+        return transferReady;
+    }
+
     @Override
     public void update() {
+
+        if(state == States.Collect){
+            if(isFull){
+                setPower(antiControlPower);
+            } else {
+                setPower(Powers.Collect);
+            }
+        }
+
+        transferReady = false;
+        if(state == States.Transfer){
+            if(blocker.atTarget() && shouldStartTransfer){
+                pto.setState(Pto.States.Coupled);
+                shouldStartTransfer = false;
+                transferReady = true;
+            }
+        }
+
         updateSensors();
         intakeMotor.update();
         pto.update();
