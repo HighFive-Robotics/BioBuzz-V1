@@ -56,6 +56,8 @@ public class Constants {
         public static String intakeMotorName = "IM";
         public static String breakBeamNameUp = "BU";
         public static String breakBeamNameDown = "BD";
+        public static String hoodServoName = "H";
+        public static String flywheelMotorName = "SM";
         public static String pinPointName = "odo";
     }
 
@@ -373,6 +375,44 @@ public class Constants {
         public static class BlockerPositions {
             public static double openPose = 0.1;
             public static double closedPose = 0.35;
+        }
+    }
+
+    public static class OuttakeConstants{
+        @Config
+        public static class HoodConstants {
+            public static double minHoodDeg = 12.5;
+            public static double maxHoodDeg = 35.0;
+            public static double servoPosAtMinHood = 0.05;
+            public static double servoPosAtMaxHood = 0.626;
+
+            public static double[] curveDistanceM = {0.750, 1.000, 1.500, 2.000, 2.500, 3.000, 3.500};
+            public static double[] curveHoodDeg = {15.00, 19.00, 26.00, 32.00, 35.00, 35.00, 35.00};
+            public static double[] curveSlope = {16.666667, 15.044776, 12.923077, 8.000000, 0.000000, 0.000000, 0.000000};
+        }
+
+        @Config
+        public static class FlywheelConstants {
+            public static boolean motorReversed = true;
+            public static double ticksPerMotorRev = 28;
+
+            public static double kS = 0.1472;
+            public static double kV = 0.0001917;
+            public static double kA = 0.0001500;
+
+            public static double kP = 0.00;
+            public static double kI = 0.0;
+            public static double kD = 0.0;
+            public static double maxAccelerationRpmS = 1.0e6;
+
+            /*public static double readyTolerance = 40;
+            public static double shotDropFraction = 0.03;
+            public static double maxSpeedFraction = 0.95;
+            public static double manualRpmMultiplier = 1.0;*/
+
+            public static double[] curveDistanceM = {0.750, 1.000, 1.500, 2.000, 2.500, 3.000, 3.500};
+            public static double[] curveRpm = {2307.0, 2367.0, 2516.0, 2695.0, 2875.0, 3050.0, 3239.0};
+            public static double[] curveSlope = {220.666667, 262.726531, 325.256098, 358.997214, 354.929577, 363.461538, 392.000000};
         }
     }
 }

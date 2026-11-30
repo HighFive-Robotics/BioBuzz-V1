@@ -175,8 +175,8 @@ public class Intake implements Module {
     }
 
     public void telemetry(Telemetry telemetry){
-        telemetry.addData("BreakBeam Up: ", breakBeamUp);
-        telemetry.addData("BreakBeam Down: ", breakBeamUp);
+        telemetry.addData("BreakBeam Up: ", breakBeamUp.getState());
+        telemetry.addData("BreakBeam Down: ", breakBeamDown.getState());
         telemetry.addData("Percentage Up: ", positivePercentageUp);
         telemetry.addData("Percentage Down: ", positivePercentageDown);
         telemetry.addData("Positive Up: ", PollenUp);

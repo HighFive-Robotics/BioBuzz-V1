@@ -52,7 +52,7 @@ public class HighEncoder {
         this.motor = motor;
         this.clock = clock;
 
-        this.direction = Direction.FORWARD;
+        this.direction = motor.getDirection() == DcMotorSimple.Direction.FORWARD ? Direction.FORWARD : Direction.REVERSE;
 
         this.lastPosition = 0;
         this.velocityEstimates = new double[3];
@@ -63,7 +63,7 @@ public class HighEncoder {
         this.motor = motor;
         this.clock = clock;
 
-        this.direction = Direction.FORWARD;
+        this.direction = motor.getDirection() == DcMotorSimple.Direction.FORWARD ? Direction.FORWARD : Direction.REVERSE;
 
         this.lastEncTicks = lastEncTicks;
         this.lastPosition = 0;

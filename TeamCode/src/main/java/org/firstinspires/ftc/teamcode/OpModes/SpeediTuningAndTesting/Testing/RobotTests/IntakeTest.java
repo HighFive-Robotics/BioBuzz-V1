@@ -67,6 +67,7 @@ public class IntakeTest extends LinearOpMode {
             }
 
             intake.update();
+            intake.telemetry(telemetry);
             drive.update();
             telemetry.update();
         }
