@@ -62,7 +62,6 @@ public class Intake implements Module {
     public Intake(HardwareMap hwMap, boolean isAuto){
         intakeMotor = new HighMotor(hwMap.get(DcMotorEx.class, Constants.DeviceNames.intakeMotorName), 1);
         transferMotor = new HighMotor(hwMap.get(DcMotorEx.class, Constants.DeviceNames.transferMotorName), 1);
-        transferMotor.motor.setDirection(DcMotorSimple.Direction.REVERSE);
 
         blocker = new Blocker(hwMap, closedPose, isAuto);
         armFlower = new ArmFlower(hwMap, waitPose, isAuto);
