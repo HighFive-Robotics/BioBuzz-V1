@@ -8,11 +8,13 @@ import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeCon
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.collectPowerIntake;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.reversePowerIntake;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.waitPowerIntake;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.TransferPowers.collectPowerTransfer;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.TransferPowers.reversePowerTransfer;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.TransferPowers.waitPowerTransfer;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.safetyPercentage;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.sensorTime;
 
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -131,18 +133,18 @@ public class Intake implements Module {
 
     public void setPowerTransfer(TransferPowers PowerTransfer) {
         this.PowerTransfer = PowerTransfer;
-        switch(PowerIntake) {
+        switch(PowerTransfer) {
             case Collect:
-                setPowerTransfer(collectPowerIntake);
+                setPowerTransfer(collectPowerTransfer);
                 break;
-            case AntiControl:
-                setPowerTransfer(antiControlPowerIntake);
+            case Transfer:
+                setPowerTransfer(Constants.IntakeConstants.TransferPowers.powerTransfer);
                 break;
             case Wait:
-                setPowerTransfer(waitPowerIntake);
+                setPowerTransfer(waitPowerTransfer);
                 break;
             case Reverse:
-                setPowerTransfer(reversePowerIntake);
+                setPowerTransfer(reversePowerTransfer);
                 break;
         }
     }
