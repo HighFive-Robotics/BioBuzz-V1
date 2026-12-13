@@ -155,7 +155,7 @@ public class Intake implements Module {
 
     public void setPowerTransfer(double powerTransfer) {
         this.powerTransfer = powerTransfer;
-        intakeMotor.setPower(powerTransfer);
+        transferMotor.setPower(powerTransfer);
     }
 
     public double getPowerIntake(){
