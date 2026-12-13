@@ -42,14 +42,6 @@ public class IntakeTest extends LinearOpMode {
                 }
             }
 
-            if(gamepad1.crossWasPressed()){
-                intake.pto.setState(Pto.States.Coupled);
-            }
-
-            if(gamepad1.circleWasPressed()){
-                intake.pto.setState(Pto.States.Uncoupled);
-            }
-
             if(gamepad1.squareWasPressed()){
                 intake.blocker.setState(Blocker.States.Open);
             }
@@ -67,7 +59,6 @@ public class IntakeTest extends LinearOpMode {
             }
 
             intake.update();
-            intake.telemetry(telemetry);
             drive.update();
             telemetry.update();
         }

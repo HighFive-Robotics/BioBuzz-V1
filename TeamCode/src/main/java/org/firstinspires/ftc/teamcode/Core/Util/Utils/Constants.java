@@ -54,6 +54,7 @@ public class Constants {
         public static String armLeftServoName = "FAL";
         public static String armRightServoName = "FAR";
         public static String intakeMotorName = "IM";
+        public static String transferMotorName = "TM";
         public static String breakBeamNameUp = "BU";
         public static String breakBeamNameDown = "BD";
         public static String hoodServoName = "H";
@@ -368,10 +369,18 @@ public class Constants {
 
         @Config
         public static class IntakePowers {
-            public static double collectPower = 1;
-            public static double antiControlPower = 0.7;
-            public static double reversePower = -1;
-            public static double waitPower = 0;
+            public static double collectPowerIntake = 1;
+            public static double antiControlPowerIntake = 0.7;
+            public static double reversePowerIntake = -1;
+            public static double waitPowerIntake = 0;
+        }
+
+        @Config
+        public static class TransferPowers {
+            public static double powerTransfer = 1;
+            public static double collectPowerTransfer = 0.5;
+            public static double reversePowerTransfer = -1;
+            public static double waitPowerTransfer = 0;
         }
 
         @Config
@@ -409,7 +418,7 @@ public class Constants {
             public static double kP = 0.006;
             public static double kI = 0.0;
             public static double kD = 0.0;
-            public static double maxAccelerationRpmS = 3250;// 5272 5181 5131 5477 5095  5154
+            public static double maxAccelerationRpmS = 3250;
             public static double tolerance = 40;
 
             /*

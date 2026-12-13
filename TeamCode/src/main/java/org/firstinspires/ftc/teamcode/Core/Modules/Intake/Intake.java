@@ -4,15 +4,15 @@ import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.DeviceNam
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.DeviceNames.breakBeamNameUp;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.ArmIntake.waitPose;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.BlockerPositions.closedPose;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.antiControlPower;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.collectPower;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.reversePower;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.waitPower;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.PTOPositions.uncoupledPose;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.antiControlPowerIntake;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.collectPowerIntake;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.reversePowerIntake;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.waitPowerIntake;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.safetyPercentage;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.sensorTime;
 
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -24,23 +24,30 @@ import org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants;
 
 public class Intake implements Module {
 
-    public Pto pto;
     public Blocker blocker;
     public ArmFlower armFlower;
     private final ElapsedTime timer = new ElapsedTime();
-    private final HighMotor intakeMotor;
+    private final HighMotor intakeMotor, transferMotor;
     private final DigitalChannel breakBeamDown, breakBeamUp;
-    private Powers Power = Powers.Wait;
+    private IntakePowers PowerIntake = IntakePowers.Wait;
+    private TransferPowers PowerTransfer = TransferPowers.Wait;
     private States state = States.Wait;
-    private double power = 0;
+    private double powerIntake = 0, powerTransfer = 0;
     private int reads = 0, positivesUp = 0, positivesDown = 0;
     private double positivePercentageUp = 0, positivePercentageDown = 0;
     private boolean PollenUp = false, PollenDown = false, isFull = false;
-    private boolean transferReady = false, shouldStartTransfer = false;
+    private boolean transferReady = false;
 
-    public enum Powers{
+    public enum IntakePowers {
         Collect,
         AntiControl,
+        Wait,
+        Reverse,
+    }
+
+    public enum TransferPowers {
+        Collect,
+        Transfer,
         Wait,
         Reverse,
     }
@@ -54,8 +61,9 @@ public class Intake implements Module {
 
     public Intake(HardwareMap hwMap, boolean isAuto){
         intakeMotor = new HighMotor(hwMap.get(DcMotorEx.class, Constants.DeviceNames.intakeMotorName), 1);
+        transferMotor = new HighMotor(hwMap.get(DcMotorEx.class, Constants.DeviceNames.transferMotorName), 1);
+        transferMotor.motor.setDirection(DcMotorSimple.Direction.REVERSE);
 
-        pto = new Pto(hwMap, uncoupledPose, isAuto);
         blocker = new Blocker(hwMap, closedPose, isAuto);
         armFlower = new ArmFlower(hwMap, waitPose, isAuto);
 
@@ -66,7 +74,6 @@ public class Intake implements Module {
     }
 
     public void start(){
-        pto.start();
         blocker.start();
         armFlower.start();
     }
@@ -75,24 +82,28 @@ public class Intake implements Module {
         this.state = state;
         switch(state){
             case Collect:
-                pto.setState(Pto.States.Uncoupled);
                 blocker.setState(Blocker.States.Closed);
-                setPower(collectPower);
+                setPowerIntake(IntakePowers.Collect);
+                setPowerTransfer(TransferPowers.Collect);
+                transferReady = false;
                 break;
             case Transfer:
-                setPower(collectPower);
+                setPowerIntake(IntakePowers.Collect);
+                setPowerTransfer(TransferPowers.Transfer);
                 blocker.setState(Blocker.States.Open, 0);
-                shouldStartTransfer = true;
+                transferReady = true;
                 break;
             case Wait:
-                pto.setState(Pto.States.Uncoupled);
                 blocker.setState(Blocker.States.Closed);
-                setPower(waitPower);
+                setPowerIntake(IntakePowers.Wait);
+                setPowerTransfer(TransferPowers.Wait);
+                transferReady = false;
                 break;
             case Reverse:
-                pto.setState(Pto.States.Uncoupled);
                 blocker.setState(Blocker.States.Closed);
-                setPower(reversePower);
+                setPowerIntake(IntakePowers.Reverse);
+                setPowerTransfer(TransferPowers.Reverse);
+                transferReady = false;
                 break;
         }
     }
@@ -101,54 +112,58 @@ public class Intake implements Module {
         return state;
     }
 
-    public void setPower(Powers power) {
-        this.Power = power;
-        switch(Power){
-                case Collect:
-                    setPower(collectPower);
-                    break;
-                case AntiControl:
-                    setPower(antiControlPower);
-                    break;
-                case Wait:
-                    setPower(waitPower);
-                    break;
-                case Reverse:
-                    setPower(reversePower);
-                    break;
-        }
-    }
-
-    public void setPower(Powers power, double time) {
-        this.Power = power;
-        switch(Power){
+    public void setPowerIntake(IntakePowers PowerIntake) {
+        this.PowerIntake = PowerIntake;
+        switch(PowerIntake) {
             case Collect:
-                setPower(collectPower, time);
+                setPowerIntake(collectPowerIntake);
                 break;
             case AntiControl:
-                setPower(antiControlPower, time);
+                setPowerIntake(antiControlPowerIntake);
                 break;
             case Wait:
-                setPower(waitPower, time);
+                setPowerIntake(waitPowerIntake);
                 break;
             case Reverse:
-                setPower(reversePower, time);
+                setPowerIntake(reversePowerIntake);
                 break;
         }
     }
 
-    public void setPower(double power) {
-        this.power = power;
-        intakeMotor.setPower(power);
+    public void setPowerTransfer(TransferPowers PowerTransfer) {
+        this.PowerTransfer = PowerTransfer;
+        switch(PowerIntake) {
+            case Collect:
+                setPowerTransfer(collectPowerIntake);
+                break;
+            case AntiControl:
+                setPowerTransfer(antiControlPowerIntake);
+                break;
+            case Wait:
+                setPowerTransfer(waitPowerIntake);
+                break;
+            case Reverse:
+                setPowerTransfer(reversePowerIntake);
+                break;
+        }
     }
 
-    public void setPower(double power, double time) {
-        this.power = power;
-        intakeMotor.setPower(power, time);
+    public void setPowerIntake(double powerIntake) {
+        this.powerIntake = powerIntake;
+        intakeMotor.setPower(powerIntake);
     }
 
-    public double getPower(){
-        return power;
+    public void setPowerTransfer(double powerTransfer) {
+        this.powerTransfer = powerTransfer;
+        intakeMotor.setPower(powerTransfer);
+    }
+
+    public double getPowerIntake(){
+        return powerIntake;
+    }
+
+    public double getPowerTransfer(){
+        return powerTransfer;
     }
 
     public void updateSensors(){
@@ -207,26 +222,17 @@ public class Intake implements Module {
     @Override
     public void update() {
 
-        if(state == States.Collect){
-            if(isFull){
-                setPower(antiControlPower);
+        if(state == States.Collect) {
+            if (isFull) {
+                setPowerIntake(IntakePowers.AntiControl);
             } else {
-                setPower(Powers.Collect);
-            }
-        }
-
-        transferReady = false;
-        if(state == States.Transfer){
-            if(blocker.atTarget() && shouldStartTransfer){
-                pto.setState(Pto.States.Coupled);
-                shouldStartTransfer = false;
-                transferReady = true;
+                setPowerIntake(IntakePowers.Collect);
             }
         }
 
         updateSensors();
         intakeMotor.update();
-        pto.update();
+        transferMotor.update();
         blocker.update();
         armFlower.update();
     }
