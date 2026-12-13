@@ -378,7 +378,8 @@ public class Constants {
         @Config
         public static class TransferPowers {
             public static double powerTransfer = 1;
-            public static double collectPowerTransfer = 0.3;
+            public static double powerTransferBaseTransfer = 0.85;
+            public static double collectPowerTransfer = 0.8;
             public static double reversePowerTransfer = -1;
             public static double waitPowerTransfer = 0;
         }

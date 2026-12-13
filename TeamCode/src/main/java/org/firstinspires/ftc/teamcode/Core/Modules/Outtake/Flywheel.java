@@ -42,7 +42,6 @@ public class Flywheel implements Module {
         lowMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         motor = new HighMotor(lowMotor);
         encoder = new HighEncoder(lowMotor, false);
-        encoder.setDirection(HighEncoder.Direction.REVERSE);
     }
 
     public static double rpmForDistance(double distance) {
