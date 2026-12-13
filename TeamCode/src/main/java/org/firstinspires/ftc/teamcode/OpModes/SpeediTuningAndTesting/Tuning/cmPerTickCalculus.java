@@ -15,8 +15,8 @@ public class cmPerTickCalculus extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
-        par = new HighEncoder(hardwareMap.get(DcMotorEx.class, "EN_PAR"));
-        perp = new HighEncoder(hardwareMap.get(DcMotorEx.class, "RBM"));
+        par = new HighEncoder(hardwareMap.get(DcMotorEx.class, "EN_PAR"), true);
+        perp = new HighEncoder(hardwareMap.get(DcMotorEx.class, "RBM"), true);
 
         par.setDirection(HighEncoder.Direction.REVERSE);
         perp.setDirection(HighEncoder.Direction.FORWARD);

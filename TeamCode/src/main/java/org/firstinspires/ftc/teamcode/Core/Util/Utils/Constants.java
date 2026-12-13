@@ -394,34 +394,22 @@ public class Constants {
             public static final double encoderResolution = 8192;
             public static final double encoderResolutionHalf = 4096;
             public static double ticksTolerance = 20;
-        }
-
-        @Config
-        public static class HoodConstants {
-            public static double minHoodDeg = 12.5;
-            public static double maxHoodDeg = 35.0;
-            public static double hoodTestAngle = 20;
-            public static double servoPosAtMinHood = 0.05;
-            public static double servoPosAtMaxHood = 0.626;
-
-            public static double[] curveDistanceM = {0.750, 1.000, 1.500, 2.000, 2.500, 3.000, 3.500};
-            public static double[] curveHoodDeg = {15.00, 19.00, 26.00, 32.00, 35.00, 35.00, 35.00};
-            public static double[] curveSlope = {16.666667, 15.044776, 12.923077, 8.000000, 0.000000, 0.000000, 0.000000};
+            public static double positionTest = 0.5;
         }
 
         @Config
         public static class FlywheelConstants {
             public static double ticksPerMotorRev = 28;
-            public static double targetTest = 4500;
+            public static double targetTest = 3250;
 
             public static double kS = 0.1;
-            public static double kV = 0.00018;
-            public static double kA = 0.00019;
+            public static double kV = 0.00016;
+            public static double kA = 0.00029;
 
             public static double kP = 0.006;
             public static double kI = 0.0;
             public static double kD = 0.0;
-            public static double maxAccelerationRpmS = 5150;// 5272 5181 5131 5477 5095  5154
+            public static double maxAccelerationRpmS = 3250;// 5272 5181 5131 5477 5095  5154
             public static double tolerance = 40;
 
             /*

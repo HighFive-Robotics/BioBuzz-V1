@@ -34,7 +34,7 @@ public class Turret implements Module {
     public Turret(HardwareMap hw, Constants.Color allianceColor, double initPosition, boolean isAuto){
         turret = new HighServo(hw.get(Servo.class, Constants.DeviceNames.turretServoName),
                 HighServo.RunMode.Standard, initPosition, isAuto);
-        encoder = new HighEncoder(hw.get(DcMotorEx.class, encoderTurretName));
+        encoder = new HighEncoder(hw.get(DcMotorEx.class, encoderTurretName), false);
         this.allianceColor = allianceColor;
     }
 
@@ -139,6 +139,18 @@ public class Turret implements Module {
         return angleOffset;
     }
 
+    public double getTicks(){
+        return ticks;
+    }
+
+    public double getCurrentAngle(){
+        return currentAngle;
+    }
+
+    public double getCurrentAngleDegrees(){
+        return Math.toDegrees(currentAngle);
+    }
+
     public boolean atTarget(){
         return Math.abs(targetTicks - ticks) <= ticksTolerance;
     }
@@ -151,24 +163,20 @@ public class Turret implements Module {
         return Math.toDegrees(targetAngle);
     }
 
-    public double getCurrentWrappedAngle(){
-        return wrapAroundAngle(currentAngle);
-    }
-
-    public double getCurrentAngleWrappedDegrees(){
-        return Math.toDegrees(wrapAroundAngle(currentAngle));
-    }
-
     public void reset(){
         lastTargetAngle = 0;
         angleOffset = 0;
+        encoder.resetEnc();
+    }
 
+    public void start(){
+        turret.start();
     }
 
     @Override
     public void update() {
         ticks = encoder.getCurrentPosition();
-        currentAngle = calculateAngleFromTicks(ticks);
+        currentAngle = wrapAroundAngle(calculateAngleFromTicks(ticks));
         if(Math.abs(targetAngle - lastTargetAngle) >= 0.005){
             lastTargetAngle = targetAngle;
             ///

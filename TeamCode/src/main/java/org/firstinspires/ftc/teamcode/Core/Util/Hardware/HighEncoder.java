@@ -59,24 +59,23 @@ public class HighEncoder {
         this.lastUpdateTime = clock.seconds();
     }
 
-    public HighEncoder(DcMotorEx motor, NanoClock clock, int lastEncTicks) {
+    public HighEncoder(DcMotorEx motor, NanoClock clock, boolean reset) {
         this.motor = motor;
         this.clock = clock;
 
+        if(reset){
+            resetEnc();
+        }
+
         this.direction = motor.getDirection() == DcMotorSimple.Direction.FORWARD ? Direction.FORWARD : Direction.REVERSE;
 
-        this.lastEncTicks = lastEncTicks;
         this.lastPosition = 0;
         this.velocityEstimates = new double[3];
         this.lastUpdateTime = clock.seconds();
     }
 
-    public HighEncoder(DcMotorEx motor) {
-        this(motor, NanoClock.system());
-    }
-
-    public HighEncoder(DcMotorEx motor, int lastEncTicks) {
-        this(motor, NanoClock.system(), lastEncTicks);
+    public HighEncoder(DcMotorEx motor, boolean reset) {
+        this(motor, NanoClock.system(), reset);
     }
 
     public Direction getDirection() {
@@ -127,7 +126,6 @@ public class HighEncoder {
         return motor.getVelocity() * multiplier;
     }
 
-    @Deprecated
     public void resetEnc() {
         motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
         motor.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
