@@ -33,8 +33,8 @@ public class Constants {
     public static final double DRIVE_REFERENCE_VOLTAGE = 13.0;
     // ---- Step 0: robot geometry -----------------------------------------------------------------
     // FILL IN with a tape measure; used for drawing and for path clearance.
-    public static double robotWidthInCMs = 40;//LEFT TO RIGHT DISTANCE(positive always)
-    public static double robotLengthInCMs = 40;//FRONT TO BACK DISTANCE(positive always)
+    public static double robotWidthInCMs = 388;//LEFT TO RIGHT DISTANCE(positive always)
+    public static double robotLengthInCMs = 432;//FRONT TO BACK DISTANCE(positive always)
 
     // Not calibration: competition switches.
     public static boolean useDashboard = true;//TODO Should be false after the autos is done so loop time is better
@@ -125,9 +125,9 @@ public class Constants {
 
         // FILL IN from "Odometry Pod Offsets Tuner" AFTER the directions above are right.
         //how far SIDEWAYS (mm) from the robot's center of rotation the X (forward) pod is: LEFT of center is positive, RIGHT is negative
-        public static double xPodOffsetInMM = -5.266441104309589;
+        public static double xPodOffsetInMM = 0;
         //how far FORWARD (mm) from the robot's center of rotation the Y (strafe) pod is: FORWARD of center is positive, BACKWARDS is negative
-        public static double yPodOffsetInMM = -44.75049310156336;
+        public static double yPodOffsetInMM = 52;
 
         // Pod travel in cm per tick, also used by "Odometry Pod Offsets Tuner".
         // Match your installed pods: 4-bar = 1 / (19.89436789 * 10), swingarm = 1 / (13.26291192 * 10).
@@ -358,8 +358,12 @@ public class Constants {
 
     public static class IntakeConstants {
 
-        public static double safetyPercentage = 75; // %
-        public static double sensorTime = 300; //in ms
+        @Config
+        public static class IntakeSensorsContstants{
+            public static double safetyPercentage = 90; // %
+            public static double sensorTime = 300; //in ms
+            public static double maxCurrentDrawnIntake = 2.5; //in Amps
+        }
 
         @Config
         public static class ArmIntake {
@@ -370,7 +374,7 @@ public class Constants {
         @Config
         public static class IntakePowers {
             public static double collectPowerIntake = 1;
-            public static double antiControlPowerIntake = 0.7;
+            public static double antiControlPowerIntake = 0.5;
             public static double reversePowerIntake = -1;
             public static double waitPowerIntake = 0;
         }
@@ -393,7 +397,7 @@ public class Constants {
         @Config
         public static class BlockerPositions {
             public static double openPose = 0.1;
-            public static double closedPose = 0.35;
+            public static double closedPose = 0.3;
         }
     }
 
@@ -404,7 +408,9 @@ public class Constants {
             public static final double encoderResolution = 8192;
             public static final double encoderResolutionHalf = 4096;
             public static double ticksTolerance = 20;
-            public static double positionTest = 0.5;
+            public static double positionTest = 0.5, degreeTest = 0;
+            public static double minTurretPose = 0.025, maxTurretPose = 0.975;
+
         }
 
         @Config
@@ -413,10 +419,10 @@ public class Constants {
             public static double targetTest = 3250;
 
             public static double kS = 0.1;
-            public static double kV = 0.00016;
-            public static double kA = 0.00029;
+            public static double kV = 0.000135;
+            public static double kA = 0.0003;
 
-            public static double kP = 0.006;
+            public static double kP = 0.003;
             public static double kI = 0.0;
             public static double kD = 0.0;
             public static double maxAccelerationRpmS = 3250;

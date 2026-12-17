@@ -92,6 +92,10 @@ public class Flywheel implements Module {
         return motor.getPower();
     }
 
+    public HighMotor getMotor(){
+        return motor;
+    }
+
     @Override
     public void update() {
         rpm = readRpm();

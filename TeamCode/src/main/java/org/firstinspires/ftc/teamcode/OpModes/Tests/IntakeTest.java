@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.OpModes.Tests;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.Core.Modules.DriveModule.Follower.SpeediDrive;
 import org.firstinspires.ftc.teamcode.Core.Modules.Intake.ArmFlower;
 import org.firstinspires.ftc.teamcode.Core.Modules.Intake.Blocker;
@@ -60,6 +61,9 @@ public class IntakeTest extends LinearOpMode {
 
             intake.update();
             drive.update();
+            intake.telemetry(telemetry);
+            telemetry.addData("Amps Transfer", intake.getMotorTransfer().motor.getCurrent(CurrentUnit.AMPS));
+            telemetry.addData("Amps Intake", intake.getMotorIntake().motor.getCurrent(CurrentUnit.AMPS));
             telemetry.update();
         }
     }

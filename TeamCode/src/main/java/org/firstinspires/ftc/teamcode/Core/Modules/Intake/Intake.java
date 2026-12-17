@@ -8,12 +8,13 @@ import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeCon
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.collectPowerIntake;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.reversePowerIntake;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.waitPowerIntake;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakeSensorsContstants.maxCurrentDrawnIntake;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakeSensorsContstants.safetyPercentage;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakeSensorsContstants.sensorTime;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.TransferPowers.collectPowerTransfer;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.TransferPowers.powerTransferBaseTransfer;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.TransferPowers.reversePowerTransfer;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.TransferPowers.waitPowerTransfer;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.safetyPercentage;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.sensorTime;
 
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
@@ -21,10 +22,10 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.Core.Modules.Module;
 import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighMotor;
 import org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants;
-import org.firstinspires.ftc.teamcode.Core.Util.Utils.Globals;
 
 public class Intake implements Module {
 
@@ -40,7 +41,7 @@ public class Intake implements Module {
     private int reads = 0, positivesUp = 0, positivesDown = 0;
     private double positivePercentageUp = 0, positivePercentageDown = 0;
     private boolean PollenUp = false, PollenDown = false, isFull = false;
-    private boolean transferReady = false;
+    private boolean transferReady = false, shouldStartTransfer = false;
 
     public enum IntakePowers {
         Collect,
@@ -91,10 +92,8 @@ public class Intake implements Module {
                 transferReady = false;
                 break;
             case Transfer:
-                setPowerIntake(IntakePowers.Collect);
-                setPowerTransfer(TransferPowers.Transfer);
                 blocker.setState(Blocker.States.Open, 0);
-                transferReady = true;
+                shouldStartTransfer = true;
                 break;
             case Wait:
                 blocker.setState(Blocker.States.Closed);
@@ -210,8 +209,12 @@ public class Intake implements Module {
         return transferReady;
     }
 
-    public HighMotor getMotor(){
+    public HighMotor getMotorIntake(){
         return intakeMotor;
+    }
+
+    public HighMotor getMotorTransfer(){
+        return transferMotor;
     }
 
     public DigitalChannel getBreakBeamUp(){
@@ -231,12 +234,23 @@ public class Intake implements Module {
             } else {
                 setPowerIntake(IntakePowers.Collect);
             }
+            if(PollenUp && transferMotor.motor.getCurrent(CurrentUnit.AMPS) >= maxCurrentDrawnIntake){
+                setPowerTransfer(TransferPowers.Wait);
+            }
         }
 
-        if(state == States.Transfer){
+        if(shouldStartTransfer && blocker.atTarget()){
+            setPowerIntake(IntakePowers.Collect);
+            setPowerTransfer(TransferPowers.Transfer);
+            shouldStartTransfer = false;
+        }
+
+        /*
+            if(state == States.Transfer){
             Constants.IntakeConstants.TransferPowers.powerTransfer = powerTransferBaseTransfer * Globals.voltage / 14.0;
             setPowerTransfer(powerTransfer);
         }
+         */
 
         updateSensors();
         intakeMotor.update();

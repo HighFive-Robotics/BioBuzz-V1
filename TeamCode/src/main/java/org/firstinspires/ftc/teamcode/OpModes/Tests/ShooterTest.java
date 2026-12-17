@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.OpModes.Tests;
 
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.targetTest;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.TurretConstants.degreeTest;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.TurretConstants.positionTest;
 
 import com.acmerobotics.dashboard.FtcDashboard;
@@ -8,6 +9,9 @@ import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.Core.Modules.DriveModule.Follower.SpeediDrive;
 import org.firstinspires.ftc.teamcode.Core.Modules.Intake.Intake;
 import org.firstinspires.ftc.teamcode.Core.Modules.Outtake.Flywheel;
@@ -29,14 +33,18 @@ public class ShooterTest extends LinearOpMode {
         intake = new Intake(hardwareMap, false);
         drive = new SpeediDrive(hardwareMap,new Pose(),telemetry,false);
         flywheel = new Flywheel(hardwareMap);
-        turret = new Turret(hardwareMap, Constants.Color.Blue,0.5,true);
+        turret = new Turret(hardwareMap, intake.getMotorTransfer().motor, Constants.Color.Blue,0.5,true);
 
         waitForStart();
         intake.start();
         turret.start();
         while(opModeIsActive()){
 
-            drive.drive(gamepad1);
+            drive.driveFieldCentric(gamepad1, drive.localizer.getPoseEstimate().getHeading(AngleUnit.RADIANS));
+
+            if(gamepad1.psWasPressed()){
+                drive.localizer.resetPosition(new Pose(-19.2,17.7, DistanceUnit.CM, 0,AngleUnit.DEGREES));
+            }
 
             if(gamepad1.rightBumperWasPressed()){
                 if(intake.getState() == Intake.States.Collect){
@@ -66,7 +74,7 @@ public class ShooterTest extends LinearOpMode {
                 flywheel.setTargetRpm(0);
             }
             if(gamepad1.triangleWasPressed()){
-                turret.turret.setPosition(positionTest);
+                turret.setTargetDegrees(degreeTest);
             }
             if(gamepad1.squareWasPressed()){
                 turret.reset();
@@ -79,6 +87,12 @@ public class ShooterTest extends LinearOpMode {
             telemetry.addData("turret pose servo:", turret.turret.getTarget());
             telemetry.addData("turret pose ticks:", turret.getTicks());
             telemetry.addData("turret angle degrees:", turret.getCurrentAngleDegrees());
+            telemetry.addData("Pose", drive.localizer.getPoseEstimate());
+
+            /*intake.telemetry(telemetry);
+            telemetry.addData("Amps Transfer", intake.getMotorTransfer().motor.getCurrent(CurrentUnit.AMPS));
+            telemetry.addData("Amps Intake", intake.getMotorIntake().motor.getCurrent(CurrentUnit.AMPS));
+            telemetry.addData("Amps Shooter", flywheel.getMotor().motor.getCurrent(CurrentUnit.AMPS));*/
             flywheel.update();
             intake.update();
             turret.update();
