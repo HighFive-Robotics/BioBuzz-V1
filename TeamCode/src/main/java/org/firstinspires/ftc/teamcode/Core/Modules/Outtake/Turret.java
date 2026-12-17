@@ -48,17 +48,10 @@ public class Turret implements Module {
         this.allianceColor = allianceColor;
     }
 
-    /** This is the method that we will use to calculate the target angle of our turret.
-     *  We use a simple formula based on the robot localization in the field, using trigonometry.
-     *  We calculate the angle to 3 points of the goal, the corner and each wall and we see what point the shooter
-     *  can be the most perpendicular. We do this by seeing what of this 3 points have the least error to their 3 ideal angles,
-     *  this angles being 0, π/4 or π/2.
-     * @param robotPose This is the pose of the robot, from which we use the x,y and heading.
-     * @return this returns the target angle in Radians.
-     */
-    public double getTargetAngleFromPose(Pose turretPose, Pose goalPose){
-            targetAngle = Math.atan2(goalPose.getY(DistanceUnit.CM) - turretPose.getY(DistanceUnit.CM), goalPose.getX(DistanceUnit.CM) - turretPose.getX(DistanceUnit.CM));
-            return targetAngle - turretPose.getHeading(AngleUnit.RADIANS);
+    public void getTargetAngleFromPose(Pose turretPose, Pose goalPose){
+            targetAngle = Math.atan2(goalPose.getX(DistanceUnit.CM) - turretPose.getX(DistanceUnit.CM),goalPose.getY(DistanceUnit.CM) - turretPose.getY(DistanceUnit.CM));
+            targetAngle = targetAngle - turretPose.getHeading(AngleUnit.RADIANS);
+            setTarget(targetAngle);
     }
 
     /** This method makes sure that our angle is in the range of [-π,π].

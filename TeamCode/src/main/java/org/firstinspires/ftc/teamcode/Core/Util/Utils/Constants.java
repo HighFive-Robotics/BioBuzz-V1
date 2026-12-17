@@ -4,7 +4,9 @@ import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.PIDCoefficients;
 
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.Core.Util.Hardware.GoBildaPinpointDriver;
+import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
 
 /*
 This file is ordered to match the calibration in README.md. Work top to bottom: every group is marked
@@ -405,6 +407,8 @@ public class Constants {
 
         @Config
         public static class TurretConstants {
+            public static Pose RedHiveAudience = new Pose(-147.5,150, DistanceUnit.CM);
+            public static Pose RedHiveFlower = new Pose(-205,150, DistanceUnit.CM);
             public static final double encoderResolution = 8192;
             public static final double encoderResolutionHalf = 4096;
             public static double ticksTolerance = 20;

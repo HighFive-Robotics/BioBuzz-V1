@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.OpModes.Tests;
 
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.targetTest;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.TurretConstants.RedHiveAudience;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.TurretConstants.RedHiveFlower;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.TurretConstants.degreeTest;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.TurretConstants.positionTest;
 
@@ -78,6 +80,14 @@ public class ShooterTest extends LinearOpMode {
             }
             if(gamepad1.squareWasPressed()){
                 turret.reset();
+            }
+
+            if(gamepad1.dpad_right){
+                turret.getTargetAngleFromPose(drive.localizer.getPoseEstimate(), RedHiveAudience);
+            }
+
+            if(gamepad1.dpad_left){
+                turret.getTargetAngleFromPose(drive.localizer.getPoseEstimate(), RedHiveFlower);
             }
 
             telemetry.addData("target:", flywheel.getTargetRpm());

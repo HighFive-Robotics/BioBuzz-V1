@@ -811,8 +811,8 @@ public class SpeediDrive implements Module, AutoCloseable {
         controlDt = measuredDt;
         long stageStart = measureUpdateCosts ? System.nanoTime() : 0;
         if (measureUpdateCosts) { lastFollowerSeconds = 0; lastDashboardSeconds = 0; }
+        localizer.update();
         if (isAuto) {
-            localizer.update();
             if (measureUpdateCosts) lastLocalizationSeconds = (System.nanoTime() - stageStart) * 1e-9;
             if (runMode != RunMode.MANUAL && !robotIsStuck && !holdIfOdometryInvalid()) {
                 if (runMode == RunMode.LQRSpline) {
@@ -885,7 +885,6 @@ public class SpeediDrive implements Module, AutoCloseable {
                 if (measureUpdateCosts) lastDashboardSeconds = (System.nanoTime() - now) * 1e-9;
             }
         } else {
-            localizer.updateOnlyImu();
             motors.update();
         }
     }
