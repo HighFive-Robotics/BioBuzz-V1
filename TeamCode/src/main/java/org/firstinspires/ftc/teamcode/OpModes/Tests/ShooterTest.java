@@ -1,8 +1,6 @@
 package org.firstinspires.ftc.teamcode.OpModes.Tests;
 
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.targetTest;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.TurretConstants.RedHiveAudienceCenter;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.TurretConstants.RedHiveFlowerCenter;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.TurretConstants.degreeTest;
 
 import com.acmerobotics.dashboard.FtcDashboard;
@@ -11,33 +9,29 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.Core.Modules.DriveModule.Follower.SpeediDrive;
 import org.firstinspires.ftc.teamcode.Core.Modules.Intake.Intake;
-import org.firstinspires.ftc.teamcode.Core.Modules.Outtake.Flywheel;
-import org.firstinspires.ftc.teamcode.Core.Modules.Outtake.Turret;
+import org.firstinspires.ftc.teamcode.Core.Modules.Outtake.Shooter;
 import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
 
 @TeleOp
 public class ShooterTest extends LinearOpMode {
 
     SpeediDrive drive;
-    public Flywheel flywheel;
+    Shooter shooter;
     Intake intake;
-    public Turret turret;
 
     @Override
     public void runOpMode() throws InterruptedException {
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
         intake = new Intake(hardwareMap, false);
         drive = new SpeediDrive(hardwareMap,new Pose(),telemetry,false);
-        flywheel = new Flywheel(hardwareMap);
-        turret = new Turret(hardwareMap, intake.getMotorTransfer().motor,0.5,true);
+        shooter = new Shooter(hardwareMap,intake.getMotorTransfer().motor,false);
 
         waitForStart();
         intake.start();
-        turret.start();
+        shooter.start();
         while(opModeIsActive()){
 
             drive.driveFieldCentric(gamepad1, drive.localizer.getPoseEstimate().getHeading(AngleUnit.RADIANS));
@@ -68,42 +62,34 @@ public class ShooterTest extends LinearOpMode {
             }
 
             if(gamepad1.crossWasPressed()){
-                flywheel.setTargetRpm(targetTest);
+                shooter.flywheel.setTargetRpm(targetTest);
             }
             if(gamepad1.circleWasPressed()){
-                flywheel.setTargetRpm(0);
+                shooter.flywheel.setTargetRpm(0);
             }
             if(gamepad1.triangleWasPressed()){
-                turret.setTargetDegrees(degreeTest);
+                shooter.turret.setTargetDegrees(degreeTest);
             }
             if(gamepad1.squareWasPressed()){
-                turret.reset();
+                shooter.turret.reset();
             }
 
-            if(gamepad1.dpad_right){
-                turret.getTargetAngleFromPose(drive.localizer.getPoseEstimate(), RedHiveAudienceCenter);
-            }
-
-            if(gamepad1.dpad_left){
-                turret.getTargetAngleFromPose(drive.localizer.getPoseEstimate(), RedHiveFlowerCenter);
-            }
-
-            telemetry.addData("target:", flywheel.getTargetRpm());
-            telemetry.addData("error:", flywheel.getTargetRpm() - flywheel.getRpm());
-            telemetry.addData("velo:", flywheel.getRpm());
-            telemetry.addData("power:", flywheel.getPower());
-            telemetry.addData("turret pose servo:", turret.turret.getTarget());
-            telemetry.addData("turret pose ticks:", turret.getTicks());
-            telemetry.addData("turret angle degrees:", turret.getCurrentAngleDegrees());
+            telemetry.addData("target:", shooter.flywheel.getTargetRpm());
+            telemetry.addData("error:", shooter.flywheel.getTargetRpm() - shooter.flywheel.getRpm());
+            telemetry.addData("velo:", shooter.flywheel.getRpm());
+            telemetry.addData("power:", shooter.flywheel.getPower());
+            telemetry.addData("turret pose servo:", shooter.turret.turret.getTarget());
+            telemetry.addData("turret pose ticks:", shooter.turret.getTicks());
+            telemetry.addData("turret angle degrees:",shooter.turret.getCurrentAngleDegrees());
             telemetry.addData("Pose", drive.localizer.getPoseEstimate());
 
             /*intake.telemetry(telemetry);
             telemetry.addData("Amps Transfer", intake.getMotorTransfer().motor.getCurrent(CurrentUnit.AMPS));
             telemetry.addData("Amps Intake", intake.getMotorIntake().motor.getCurrent(CurrentUnit.AMPS));
             telemetry.addData("Amps Shooter", flywheel.getMotor().motor.getCurrent(CurrentUnit.AMPS));*/
-            flywheel.update();
+            shooter.updateShooter(drive.localizer.getPoseEstimate());
+            shooter.update();
             intake.update();
-            turret.update();
             drive.update();
             telemetry.update();
         }

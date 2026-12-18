@@ -41,7 +41,7 @@ public class Turret implements Module {
         timerCorrection.reset();
     }
 
-    public void getTargetAngleFromPose(Pose turretPose, Pose goalPose){
+    public void setTargetAngleFromPose(Pose turretPose, Pose goalPose){
             targetAngle = Math.atan2(goalPose.getX(DistanceUnit.CM) - turretPose.getX(DistanceUnit.CM),goalPose.getY(DistanceUnit.CM) - turretPose.getY(DistanceUnit.CM));
             targetAngle = targetAngle - turretPose.getHeading(AngleUnit.RADIANS);
             setTarget(targetAngle);

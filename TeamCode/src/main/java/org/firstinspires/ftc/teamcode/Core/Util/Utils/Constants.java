@@ -62,7 +62,7 @@ public class Constants {
         public static String hoodServoName = "H";
         public static String flywheelMotorName = "SM";
         public static String turretServoName = "T";
-        public static String encoderTurretName = "ENCT";
+        public static String ledName = "L";
         public static String pinPointName = "odo";
     }
 
@@ -355,6 +355,8 @@ public class Constants {
         Blue,
         Red,
         Yellow,
+        Green,
+        Purple,
         None
     }
 

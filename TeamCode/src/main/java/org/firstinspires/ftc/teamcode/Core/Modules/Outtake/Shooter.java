@@ -20,7 +20,6 @@ import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeCo
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.Core.Modules.Module;
 import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
@@ -58,11 +57,14 @@ public class Shooter implements Module {
             errorRight = Math.abs(targetAngleAudienceRight - angleRight);
 
             if(errorLeft <= minimumErrorAngleForWalls && errorLeft <= errorCenter){
-                ///TODO
+                turret.setTargetAngleFromPose(turretPose,RedHiveAudienceLeft);
+                //flywheel.setTargetByDistance(getDistanceFromPose(turretPose,RedHiveAudienceLeft));
             } else if(errorRight <= minimumErrorAngleForWalls && errorRight <= errorCenter){
-                ///TODO
+                turret.setTargetAngleFromPose(turretPose,RedHiveAudienceRight);
+                //flywheel.setTargetByDistance(getDistanceFromPose(turretPose,RedHiveAudienceRight));
             } else {
-                ///TODO
+                turret.setTargetAngleFromPose(turretPose,RedHiveAudienceCenter);
+                //flywheel.setTargetByDistance(getDistanceFromPose(turretPose,RedHiveAudienceCenter));
             }
         } else if(turretPose.getX(DistanceUnit.CM) >= 180){
             angleLeft = getAngleFromPose(RedHiveFlowerLeft,turretPose);
@@ -74,14 +76,21 @@ public class Shooter implements Module {
             errorRight = Math.abs(targetAngleFlowerRight - angleRight);
 
             if(errorLeft <= minimumErrorAngleForWalls && errorLeft <= errorCenter){
-                ///TODO
+                turret.setTargetAngleFromPose(turretPose,RedHiveAudienceLeft);
+                //flywheel.setTargetByDistance(getDistanceFromPose(turretPose,RedHiveAudienceLeft));
             } else if(errorRight <= minimumErrorAngleForWalls && errorRight <= errorCenter){
-                ///TODO
+                turret.setTargetAngleFromPose(turretPose,RedHiveAudienceRight);
+                //flywheel.setTargetByDistance(getDistanceFromPose(turretPose,RedHiveAudienceRight));
             } else {
-                ///TODO
+                turret.setTargetAngleFromPose(turretPose,RedHiveAudienceCenter);
+                //flywheel.setTargetByDistance(getDistanceFromPose(turretPose,RedHiveAudienceCenter));
             }
         }
 
+    }
+
+    public void start(){
+        turret.start();
     }
 
     private boolean angleIsValid(double angle){
