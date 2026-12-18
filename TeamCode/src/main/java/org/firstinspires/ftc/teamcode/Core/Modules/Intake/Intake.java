@@ -8,11 +8,10 @@ import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeCon
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.collectPowerIntake;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.reversePowerIntake;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.waitPowerIntake;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakeSensorsContstants.maxCurrentDrawnIntake;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakeSensorsContstants.safetyPercentage;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakeSensorsContstants.sensorTime;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakeSensorsConstants.maxCurrentDrawnIntake;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakeSensorsConstants.safetyPercentage;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakeSensorsConstants.sensorTime;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.TransferPowers.collectPowerTransfer;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.TransferPowers.powerTransferBaseTransfer;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.TransferPowers.reversePowerTransfer;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.TransferPowers.waitPowerTransfer;
 

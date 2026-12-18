@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.Core.Modules.Outtake;
 
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.DeviceNames.encoderTurretName;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.TurretConstants.angleRadiansConstant;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.TurretConstants.encoderResolutionHalf;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.TurretConstants.maxTurretPose;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.TurretConstants.minTurretPose;
@@ -9,13 +9,13 @@ import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeCo
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.Core.Modules.Module;
 import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighEncoder;
-import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighMotor;
 import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighServo;
 import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
 import org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants;
@@ -26,26 +26,19 @@ public class Turret implements Module {
     public HighServo turret;
     public HighEncoder encoder;
     public Constants.Color allianceColor;
-    double angleRadiansConstant = 17 * Math.PI / 18;
-    double angleDegreesConstant = 170;
+    ElapsedTime timerCorrection = new ElapsedTime();
 
-    public enum States{
-        Automated,
-        Manual
-    }
-
-    private States state = States.Automated;
     //-170 170
     //0.025 0.975
 
-    private double currentAngle, targetAngle, lastTargetAngle = 0, angleOffset = 0;
-    private double ticks, targetTicks, position;
+    private double currentAngle, targetAngle, lastTargetAngle = 0, angleOffset = 0, angleOffsetGears = 0;
+    private double ticks, velocity, targetTicks, position;
 
-    public Turret(HardwareMap hw, DcMotorEx motor, Constants.Color allianceColor, double initPosition, boolean isAuto){
+    public Turret(HardwareMap hw, DcMotorEx motor, double initPosition, boolean isAuto){
         turret = new HighServo(hw.get(Servo.class, Constants.DeviceNames.turretServoName),
                 HighServo.RunMode.Standard, initPosition, isAuto);
         encoder = new HighEncoder(motor, false);
-        this.allianceColor = allianceColor;
+        timerCorrection.reset();
     }
 
     public void getTargetAngleFromPose(Pose turretPose, Pose goalPose){
@@ -77,14 +70,14 @@ public class Turret implements Module {
     }
 
     public void setTarget(double targetInRadians){
-        targetInRadians = targetInRadians + angleOffset;
+        targetInRadians = targetInRadians + angleOffset + angleOffsetGears;
         this.targetAngle = wrapAroundAngle(targetInRadians);
         targetAngle = Range.clip(targetAngle, -angleRadiansConstant, angleRadiansConstant);
         targetTicks = calculateTargetTicksFromAngle(targetAngle);
     }
 
     public void setTargetDegrees(double target){
-        target = Math.toRadians(target) + angleOffset;
+        target = Math.toRadians(target) + angleOffset + angleOffsetGears;
         this.targetAngle = wrapAroundAngle(target);
         targetAngle = Range.clip(targetAngle, -angleRadiansConstant, angleRadiansConstant);
         targetTicks = calculateTargetTicksFromAngle(targetAngle);
@@ -94,12 +87,24 @@ public class Turret implements Module {
         angleOffset = offsetInRadians;
     }
 
+    public void setOffsetGears(double offsetInRadians){
+        angleOffsetGears = offsetInRadians;
+    }
+
+    public void resetOffsetGears(){
+        angleOffsetGears = 0;
+    }
+
     public void setOffsetDegrees(double offset){
         angleOffset = Math.toRadians(offset);
     }
 
     public void addOffset(double offsetInRadians){
         angleOffset += offsetInRadians;
+    }
+
+    public void addOffsetGears(double offsetInRadians){
+        angleOffsetGears += offsetInRadians;
     }
 
     public void addOffsetDegrees(double offset){
@@ -112,6 +117,10 @@ public class Turret implements Module {
 
     public double getTicks(){
         return ticks;
+    }
+
+    public double getError(){
+        return targetTicks - ticks;
     }
 
     public double getCurrentAngle(){
@@ -136,6 +145,7 @@ public class Turret implements Module {
 
     public void reset(){
         lastTargetAngle = 0;
+        angleOffsetGears = 0;
         angleOffset = 0;
         encoder.resetEnc();
     }
@@ -147,11 +157,18 @@ public class Turret implements Module {
     @Override
     public void update() {
         ticks = encoder.getCurrentPosition();
+        velocity = encoder.getRawVelocity();
         currentAngle = wrapAroundAngle(calculateAngleFromTicks(ticks));
         if(Math.abs(targetAngle - lastTargetAngle) >= 0.005){
             lastTargetAngle = targetAngle;
             position = Range.scale(targetAngle, -angleRadiansConstant,angleRadiansConstant,minTurretPose,maxTurretPose);
             turret.setPosition(position);
+        }
+        if(velocity <= 20 && !atTarget() && getError() <= 100 && timerCorrection.milliseconds() >= 150){
+            angleOffsetGears = Range.clip(calculateAngleFromTicks(getError()), -angleRadiansConstant,angleRadiansConstant);
+            addOffsetGears(angleOffsetGears);
+            setTarget(lastTargetAngle);
+            timerCorrection.reset();
         }
         turret.update();
     }

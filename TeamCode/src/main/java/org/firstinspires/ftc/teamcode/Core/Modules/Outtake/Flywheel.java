@@ -79,7 +79,6 @@ public class Flywheel implements Module {
         return pid.atTarget();
     }
 
-
     public double getRpm() {
         return rpm;
     }

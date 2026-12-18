@@ -361,7 +361,7 @@ public class Constants {
     public static class IntakeConstants {
 
         @Config
-        public static class IntakeSensorsContstants{
+        public static class IntakeSensorsConstants {
             public static double safetyPercentage = 90; // %
             public static double sensorTime = 300; //in ms
             public static double maxCurrentDrawnIntake = 2.5; //in Amps
@@ -407,14 +407,32 @@ public class Constants {
 
         @Config
         public static class TurretConstants {
-            public static Pose RedHiveAudience = new Pose(-147.5,150, DistanceUnit.CM);
-            public static Pose RedHiveFlower = new Pose(-205,150, DistanceUnit.CM);
+            public static double centerToCornerDistance = 7.5;//in cm
+            public static double minimumErrorAngleForWalls = Math.PI / 5;
+            public static double targetAngleFlowerCenter = -Math.PI / 2;
+            public static double targetAngleFlowerLeft = -Math.PI / 4;
+            public static double targetAngleFlowerRight = - 3 * Math.PI / 4;
+            public static double targetAngleAudienceCenter = Math.PI / 2;
+            public static double targetAngleAudienceLeft = 3 * Math.PI / 4;
+            public static double targetAngleAudienceRight = Math.PI / 4;
+
+            public static Pose RedHiveAudienceCenter = new Pose(-147.5,150, DistanceUnit.CM);
+            public static Pose RedHiveAudienceLeft = new Pose(RedHiveAudienceCenter.getX(DistanceUnit.CM),RedHiveAudienceCenter.getY(DistanceUnit.CM) - centerToCornerDistance, DistanceUnit.CM);
+            public static Pose RedHiveAudienceRight = new Pose(RedHiveAudienceCenter.getX(DistanceUnit.CM),RedHiveAudienceCenter.getY(DistanceUnit.CM) + centerToCornerDistance, DistanceUnit.CM);
+            public static Pose RedHiveFlowerCenter = new Pose(-205,150, DistanceUnit.CM);
+            public static Pose RedHiveFlowerLeft = new Pose(RedHiveFlowerCenter.getX(DistanceUnit.CM),RedHiveFlowerCenter.getY(DistanceUnit.CM) - centerToCornerDistance, DistanceUnit.CM);
+            public static Pose RedHiveFlowerRight = new Pose(RedHiveFlowerCenter.getX(DistanceUnit.CM),RedHiveFlowerCenter.getY(DistanceUnit.CM) + centerToCornerDistance, DistanceUnit.CM);
+
             public static final double encoderResolution = 8192;
             public static final double encoderResolutionHalf = 4096;
-            public static double ticksTolerance = 20;
-            public static double positionTest = 0.5, degreeTest = 0;
-            public static double minTurretPose = 0.025, maxTurretPose = 0.975;
 
+            public static double ticksTolerance = 20;
+            public static double distanceXFromCenter = 0, distanceYFromCenter = 0.4;
+            public static double minTurretPose = 0.015, maxTurretPose = 0.985;
+            public static double  angleRadiansConstant = 17 * Math.PI / 18;
+            public static double  angleDegreesConstant = 170;
+
+            public static double positionTest = 0.5, degreeTest = 0;
         }
 
         @Config

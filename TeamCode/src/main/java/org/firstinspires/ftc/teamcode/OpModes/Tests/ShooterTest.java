@@ -1,10 +1,9 @@
 package org.firstinspires.ftc.teamcode.OpModes.Tests;
 
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.targetTest;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.TurretConstants.RedHiveAudience;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.TurretConstants.RedHiveFlower;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.TurretConstants.RedHiveAudienceCenter;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.TurretConstants.RedHiveFlowerCenter;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.TurretConstants.degreeTest;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.TurretConstants.positionTest;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
@@ -19,7 +18,6 @@ import org.firstinspires.ftc.teamcode.Core.Modules.Intake.Intake;
 import org.firstinspires.ftc.teamcode.Core.Modules.Outtake.Flywheel;
 import org.firstinspires.ftc.teamcode.Core.Modules.Outtake.Turret;
 import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
-import org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants;
 
 @TeleOp
 public class ShooterTest extends LinearOpMode {
@@ -35,7 +33,7 @@ public class ShooterTest extends LinearOpMode {
         intake = new Intake(hardwareMap, false);
         drive = new SpeediDrive(hardwareMap,new Pose(),telemetry,false);
         flywheel = new Flywheel(hardwareMap);
-        turret = new Turret(hardwareMap, intake.getMotorTransfer().motor, Constants.Color.Blue,0.5,true);
+        turret = new Turret(hardwareMap, intake.getMotorTransfer().motor,0.5,true);
 
         waitForStart();
         intake.start();
@@ -83,11 +81,11 @@ public class ShooterTest extends LinearOpMode {
             }
 
             if(gamepad1.dpad_right){
-                turret.getTargetAngleFromPose(drive.localizer.getPoseEstimate(), RedHiveAudience);
+                turret.getTargetAngleFromPose(drive.localizer.getPoseEstimate(), RedHiveAudienceCenter);
             }
 
             if(gamepad1.dpad_left){
-                turret.getTargetAngleFromPose(drive.localizer.getPoseEstimate(), RedHiveFlower);
+                turret.getTargetAngleFromPose(drive.localizer.getPoseEstimate(), RedHiveFlowerCenter);
             }
 
             telemetry.addData("target:", flywheel.getTargetRpm());
