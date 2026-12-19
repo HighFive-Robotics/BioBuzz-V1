@@ -19,16 +19,22 @@ public class Led implements Module{
         switch (color){
             case None:
                 servo.setPosition(0);
+                break;
             case Green:
                 servo.setPosition(0.5);
+                break;
             case Purple:
                 servo.setPosition(0.722);
+                break;
             case Blue:
                 servo.setPosition(0.611);
+                break;
             case Red:
-                servo.setPosition(0.277);
+                servo.setPosition(0.29);
+                break;
             case Yellow:
                 servo.setPosition(0.388);
+                break;
         }
     }
 

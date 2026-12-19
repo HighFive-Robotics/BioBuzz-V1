@@ -45,11 +45,10 @@ public class Flywheel implements Module {
     }
 
     public static double rpmForDistance(double distance) {
-        return Interpolation.hermite(curveDistanceM, curveRpm, curveSlope, distance);
-    }
-
-    public static boolean inCurveRange(double distance) {
-        return Interpolation.inRange(curveDistanceM, distance);
+        if(distance >= 80 && distance <= 200){
+            return -0.0111607 * distance * distance + 8.84821 * distance +2378.57143;
+        }
+        return 3350;
     }
 
     public void setTargetRpm(double rpm) {

@@ -129,7 +129,7 @@ public class Constants {
         //how far SIDEWAYS (mm) from the robot's center of rotation the X (forward) pod is: LEFT of center is positive, RIGHT is negative
         public static double xPodOffsetInMM = 0;
         //how far FORWARD (mm) from the robot's center of rotation the Y (strafe) pod is: FORWARD of center is positive, BACKWARDS is negative
-        public static double yPodOffsetInMM = 52;
+        public static double yPodOffsetInMM = -52;
 
         // Pod travel in cm per tick, also used by "Odometry Pod Offsets Tuner".
         // Match your installed pods: 4-bar = 1 / (19.89436789 * 10), swingarm = 1 / (13.26291192 * 10).
@@ -409,26 +409,26 @@ public class Constants {
 
         @Config
         public static class TurretConstants {
-            public static double centerToCornerDistance = 7.5;//in cm
+            public static double centerToCornerDistance = 5;//in cm
             public static double minimumErrorAngleForWalls = Math.PI / 5;
-            public static double targetAngleFlowerCenter = -Math.PI / 2;
-            public static double targetAngleFlowerLeft = -Math.PI / 4;
-            public static double targetAngleFlowerRight = - 3 * Math.PI / 4;
-            public static double targetAngleAudienceCenter = Math.PI / 2;
-            public static double targetAngleAudienceLeft = 3 * Math.PI / 4;
-            public static double targetAngleAudienceRight = Math.PI / 4;
+            public static double targetAngleAudienceCenter = -Math.PI / 2;
+            public static double targetAngleAudienceLeft = -Math.PI / 4;
+            public static double targetAngleAudienceRight = - 3 * Math.PI / 4;
+            public static double targetAngleFlowerCenter = Math.PI / 2;
+            public static double targetAngleFlowerLeft = 3 * Math.PI / 4;
+            public static double targetAngleFlowerRight = Math.PI / 4;
 
-            public static Pose RedHiveAudienceCenter = new Pose(-147.5,150, DistanceUnit.CM);
+            public static Pose RedHiveAudienceCenter = new Pose(-150,147.5, DistanceUnit.CM);
             public static Pose RedHiveAudienceLeft = new Pose(RedHiveAudienceCenter.getX(DistanceUnit.CM),RedHiveAudienceCenter.getY(DistanceUnit.CM) - centerToCornerDistance, DistanceUnit.CM);
             public static Pose RedHiveAudienceRight = new Pose(RedHiveAudienceCenter.getX(DistanceUnit.CM),RedHiveAudienceCenter.getY(DistanceUnit.CM) + centerToCornerDistance, DistanceUnit.CM);
-            public static Pose RedHiveFlowerCenter = new Pose(-205,150, DistanceUnit.CM);
-            public static Pose RedHiveFlowerLeft = new Pose(RedHiveFlowerCenter.getX(DistanceUnit.CM),RedHiveFlowerCenter.getY(DistanceUnit.CM) - centerToCornerDistance, DistanceUnit.CM);
-            public static Pose RedHiveFlowerRight = new Pose(RedHiveFlowerCenter.getX(DistanceUnit.CM),RedHiveFlowerCenter.getY(DistanceUnit.CM) + centerToCornerDistance, DistanceUnit.CM);
+            public static Pose RedHiveFlowerCenter = new Pose(-200,147.5, DistanceUnit.CM);
+            public static Pose RedHiveFlowerLeft = new Pose(RedHiveFlowerCenter.getX(DistanceUnit.CM),RedHiveFlowerCenter.getY(DistanceUnit.CM) + centerToCornerDistance, DistanceUnit.CM);
+            public static Pose RedHiveFlowerRight = new Pose(RedHiveFlowerCenter.getX(DistanceUnit.CM),RedHiveFlowerCenter.getY(DistanceUnit.CM) - centerToCornerDistance, DistanceUnit.CM);
 
             public static final double encoderResolution = 8192;
             public static final double encoderResolutionHalf = 4096;
 
-            public static double ticksTolerance = 20;
+            public static double ticksTolerance = 40;
             public static double distanceXFromCenter = 0, distanceYFromCenter = 0.4;
             public static double minTurretPose = 0.015, maxTurretPose = 0.985;
             public static double  angleRadiansConstant = 17 * Math.PI / 18;
@@ -451,11 +451,6 @@ public class Constants {
             public static double kD = 0.0;
             public static double maxAccelerationRpmS = 3250;
             public static double tolerance = 40;
-
-            /*
-            public static double shotDropFraction = 0.03;
-            public static double maxSpeedFraction = 0.95;
-            public static double manualRpmMultiplier = 1.0;*/
 
             public static double[] curveDistanceM = {0.750, 1.000, 1.500, 2.000, 2.500, 3.000, 3.500};
             public static double[] curveRpm = {2307.0, 2367.0, 2516.0, 2695.0, 2875.0, 3050.0, 3239.0};

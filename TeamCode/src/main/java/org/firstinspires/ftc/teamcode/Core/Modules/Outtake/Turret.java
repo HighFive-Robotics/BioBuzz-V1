@@ -164,12 +164,12 @@ public class Turret implements Module {
             position = Range.scale(targetAngle, -angleRadiansConstant,angleRadiansConstant,minTurretPose,maxTurretPose);
             turret.setPosition(position);
         }
-        if(velocity <= 20 && !atTarget() && getError() <= 100 && timerCorrection.milliseconds() >= 150){
+        /*if(velocity <= 20 && !atTarget() && getError() <= 100 && timerCorrection.milliseconds() >= 150){
             angleOffsetGears = Range.clip(calculateAngleFromTicks(getError()), -angleRadiansConstant,angleRadiansConstant);
             addOffsetGears(angleOffsetGears);
             setTarget(lastTargetAngle);
             timerCorrection.reset();
-        }
+        }*/
         turret.update();
     }
 }
