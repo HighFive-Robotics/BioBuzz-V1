@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.teamcode.Core.Modules.Intake.ArmFlower;
 import org.firstinspires.ftc.teamcode.Core.Modules.Intake.Intake;
 import org.firstinspires.ftc.teamcode.Core.Modules.Robot;
 import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
@@ -24,7 +25,7 @@ public class TeleOpFieldCentric extends LinearOpMode {
             }
 
             if(gamepad1.dpadUpWasPressed()){
-                robot.drive.localizer.resetPosition(new Pose(-19.2,17.7, DistanceUnit.CM, 0,AngleUnit.DEGREES));
+                robot.drive.localizer.resetPosition(new Pose(-155,85, DistanceUnit.CM, 90,AngleUnit.DEGREES));
             }
 
             robot.drive.driveFieldCentric(gamepad1, robot.drive.localizer.getPoseEstimate().getHeading(AngleUnit.RADIANS));
@@ -50,14 +51,22 @@ public class TeleOpFieldCentric extends LinearOpMode {
                 robot.setAction(Robot.Actions.StopShoot);
             }
 
-            if(gamepad1.rightBumperWasPressed()){
+            if(gamepad1.rightStickButtonWasPressed()){
+                if(robot.intake.armFlower.getState() == ArmFlower.States.Collect){
+                    robot.intake.armFlower.setState(ArmFlower.States.Wait);
+                } else {
+                    robot.intake.armFlower.setState(ArmFlower.States.Collect);
+                }
+            }
+
+            if(gamepad2.rightBumperWasPressed()){
                 robot.shooter.turret.setOffset(0);
             }
-            if(gamepad1.dpadLeftWasPressed()){
-                robot.shooter.turret.addOffsetDegrees(-2);
+            if(gamepad2.dpadLeftWasPressed()){
+                robot.shooter.turret.addOffsetDegrees(-4);
             }
-            if(gamepad1.dpadRightWasPressed()){
-                robot.shooter.turret.addOffsetDegrees(2);
+            if(gamepad2.dpadRightWasPressed()){
+                robot.shooter.turret.addOffsetDegrees(4);
             }
 
             telemetry.addData("target:", robot.shooter.flywheel.getTargetRpm());

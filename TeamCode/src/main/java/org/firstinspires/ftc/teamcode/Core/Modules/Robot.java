@@ -36,6 +36,7 @@ public class Robot implements Module{
     }
 
     public Robot(HardwareMap hw, Pose startPose, boolean isAuto, Telemetry telemetry){
+        hardwareMap = hw;
         intake = new Intake(hw, isAuto);
         shooter = new Shooter(hw, intake.getMotorTransfer().motor, isAuto);
         led = new Led(hw);
@@ -106,6 +107,10 @@ public class Robot implements Module{
             led.setColor(Constants.Color.Green);
         } else {
             led.setColor(Constants.Color.None);
+        }
+
+        for (LynxModule hub : allHubs) {
+            hub.clearBulkCache();
         }
     }
 }
