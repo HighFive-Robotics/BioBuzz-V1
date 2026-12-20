@@ -83,15 +83,15 @@ public class Constants {
         // Only the GoToPoint wrapper uses these; the LQR follower uses its own kS from Step 6.
         // Existing Step 3 values converted once from 12V by multiplying by 12/13.
         public static double[] minPowersToOvercomeStaticFriction = new double[]{
-                0.2967456246153847,// leftFront
-                0.35436478769230767,// leftBack
-                0.3109573702564103,// rightFront
-                0.39258516// rightBack
+                0.2984813466666667,// leftFront
+                0.2821465056410256,// leftBack
+                0.29613414871794874,// rightFront
+                0.29914323076923083// rightBack
         };
         // FILL IN from "Kinetic Kstatic Tuner", already normalized to the same 13V convention.
-        public static double minPowerToOvercomeKineticFriction = 0.13938461538461538;
+        public static double minPowerToOvercomeKineticFriction = 0.13150000000000184;
         // FILL IN from "SWITCH_FROM_STATIC_TO_KINETIC_FRICTIONTuner".
-        public static final int SWITCH_FROM_STATIC_TO_KINETIC_FRICTION = 94;//In MS
+        public static final int SWITCH_FROM_STATIC_TO_KINETIC_FRICTION = 79;//In MS
 
         // Not calibration: optional slow-down multipliers for GoToPoint. Keep at 1 while calibrating.
         // The final copies hold the value to return to, so each pair must stay in this order.
@@ -148,8 +148,8 @@ public class Constants {
         // ---- Step 4: physical braking -----------------------------------------------------------
         // FILL IN from "Braking Deceleration Tuner": axis 0 gives forwardDeceleration, axis 1 gives
         // lateralDeceleration (cm/s^2). Check the prediction in "Test Predicted Pose" before moving on.
-        public static double forwardDeceleration = 327.2165639987773; //Deceleration for velocity-based stopping
-        public static double lateralDeceleration = 317.42280055717083;
+        public static double forwardDeceleration = 309.583526278104; //Deceleration for velocity-based stopping
+        public static double lateralDeceleration = 316.52118000631174;
         public static boolean shouldUsePhysicalBraking = true;//TODO IF THIS IS TRUE DO NOT ADD kD TO THE tPIDCoeff_GoToPoint AND ADJUST (xDeceleration and yDeceleration) INSTEAD
 
         // ---- Step 5: GoToPoint PID --------------------------------------------------------------
@@ -175,7 +175,7 @@ public class Constants {
     public static class LQRSplineConstants {
         // ---- Step 4: physical braking (heading) -------------------------------------------------
         // FILL IN from "Braking Deceleration Tuner" axis 2, in rad/s^2. 0 uses the kS/kV/kA model instead.
-        public static double headingBrakingDeceleration = 24.211416263346;
+        public static double headingBrakingDeceleration = 31.514293186847578;
 
         // ---- Step 6: LQR drive model ------------------------------------------------------------
         // FILL IN all nine together from "LQR Drive Model Tuner" (axis 0 forward, 1 strafe, 2 heading),
