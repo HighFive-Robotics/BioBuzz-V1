@@ -8,6 +8,7 @@ import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.LQRSpline
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.Range;
@@ -30,6 +31,7 @@ import org.firstinspires.ftc.teamcode.Core.Util.Utils.Globals;
 /** Step 7b: forward-axis model validation, with no along-track feedback or reference slowdown. */
 @Config
 @TeleOp(name = "Test LQR Straight Profile")
+@Disabled
 public class TestLQRStraightProfile extends LinearOpMode {
     // Audience-side aisle BELOW the hive in the field diagram, not through/under the structure.
     // Coordinates are robot centers. Verify clearance for the actual robot before START.

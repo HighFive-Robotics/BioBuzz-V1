@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Testing.Ch
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -13,6 +14,7 @@ import java.util.LinkedList;
 import java.util.Queue;
 
 @TeleOp
+@Disabled
 public class QueuePoseTest extends LinearOpMode {
     SpeediDrive drive;
 

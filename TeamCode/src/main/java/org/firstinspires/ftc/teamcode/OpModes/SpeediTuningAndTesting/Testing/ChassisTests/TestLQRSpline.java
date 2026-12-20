@@ -4,6 +4,7 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -17,6 +18,7 @@ import org.firstinspires.ftc.teamcode.Core.Util.Math.Vector;
 
 @Config
 @TeleOp(name = "Test LQR Spline")
+@Disabled
 public class TestLQRSpline extends LinearOpMode {
     // BIOBUZZ: field-center coordinates in cm, +X toward blue, +Y away from the audience.
     // A long C2 loop through the aisle BETWEEN the central hive and the perimeter flowers.

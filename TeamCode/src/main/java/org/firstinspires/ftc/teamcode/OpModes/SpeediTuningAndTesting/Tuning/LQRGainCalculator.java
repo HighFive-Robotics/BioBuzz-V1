@@ -10,6 +10,7 @@ import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.LQRSpline
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -25,6 +26,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
  * aggressive gains.
  */
 @Config
+@Disabled
 @TeleOp(name = "LQR Gain Calculator")
 public class LQRGainCalculator extends LinearOpMode {
     public static double loopTimeSeconds = 0.0125;//80Hz default; replace with the measured typical period

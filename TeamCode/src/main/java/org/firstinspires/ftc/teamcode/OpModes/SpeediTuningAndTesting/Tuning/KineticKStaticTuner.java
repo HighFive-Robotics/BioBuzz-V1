@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Tuning;
 
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.DRIVE_REFERENCE_VOLTAGE;
 import org.firstinspires.ftc.teamcode.Core.Util.Utils.Globals;
+
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.util.Range;
 
 import com.acmerobotics.dashboard.FtcDashboard;
@@ -15,6 +17,7 @@ import org.firstinspires.ftc.teamcode.Core.Util.Math.Vector;
 
 @TeleOp(name = "Kinetic Kstatic Tuner")
 @Config
+@Disabled
 public class KineticKStaticTuner extends LinearOpMode {
     public static double scalar = 0.0001;
 

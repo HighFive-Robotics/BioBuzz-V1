@@ -5,6 +5,7 @@ import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.GoToPoint
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -29,6 +30,7 @@ import org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Support.Con
  * constant deceleration is a good approximation. Verify translation with "Test Predicted Pose".
  */
 @Config
+@Disabled
 @TeleOp(name = "Braking Deceleration Tuner")
 public class BrakingDecelerationTuner extends LinearOpMode {
     public static int axis = 0;//0 forward, 1 strafe, 2 heading

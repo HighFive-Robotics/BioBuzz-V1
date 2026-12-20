@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Tuning;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -12,6 +13,7 @@ import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
 import org.firstinspires.ftc.teamcode.Core.Util.Math.Vector;
 
 @TeleOp
+@Disabled
 public class CentripetalForceTuner extends LinearOpMode {
 
     int state = 0;
