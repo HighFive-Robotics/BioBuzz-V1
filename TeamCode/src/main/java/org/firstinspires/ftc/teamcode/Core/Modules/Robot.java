@@ -77,6 +77,7 @@ public class Robot implements Module{
     public void start(){
         intake.start();
         shooter.start();
+        intake.setStates(Intake.States.Collect);
     }
 
     @Override
@@ -89,7 +90,7 @@ public class Robot implements Module{
             stopShoot = false;
             intake.setStates(Intake.States.Collect);
         }
-        if(lastAction == Actions.Shoot && shootAuto){
+        if(lastAction == Actions.ShootAuto && shootAuto){
             intake.setStates(Intake.States.Transfer);
             timerShoot.reset();
             stopShootAuto = true;

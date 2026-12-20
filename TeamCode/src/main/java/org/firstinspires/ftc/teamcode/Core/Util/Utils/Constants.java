@@ -378,7 +378,7 @@ public class Constants {
         @Config
         public static class IntakePowers {
             public static double collectPowerIntake = 1;
-            public static double antiControlPowerIntake = 0.5;
+            public static double antiControlPowerIntake = 0.75;
             public static double reversePowerIntake = -1;
             public static double waitPowerIntake = 0;
         }

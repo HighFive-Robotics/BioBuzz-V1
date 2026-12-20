@@ -106,7 +106,7 @@ public class ShooterTest extends LinearOpMode {
             } else {
                 led.setColor(Constants.Color.Purple);
             }
-            shooter.updateShooter(drive.localizer.getPoseEstimate(), telemetry);
+            shooter.updateShooter(drive.localizer.getPoseEstimate(), true, telemetry);
             telemetry.addData("Pose", drive.localizer.getPoseEstimate());
             shooter.update();
             intake.update();

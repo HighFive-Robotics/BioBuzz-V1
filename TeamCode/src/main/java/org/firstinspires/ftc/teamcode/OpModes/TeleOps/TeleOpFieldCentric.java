@@ -13,6 +13,7 @@ import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
 @TeleOp
 public class TeleOpFieldCentric extends LinearOpMode {
     public Robot robot;
+    boolean shouldAutoAlign = true;
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -26,6 +27,10 @@ public class TeleOpFieldCentric extends LinearOpMode {
 
             if(gamepad1.dpadUpWasPressed()){
                 robot.drive.localizer.resetPosition(new Pose(-155,85, DistanceUnit.CM, 90,AngleUnit.DEGREES));
+            }
+
+            if(gamepad1.triangleWasPressed()){
+                shouldAutoAlign = !shouldAutoAlign;
             }
 
             robot.drive.driveFieldCentric(gamepad1, robot.drive.localizer.getPoseEstimate().getHeading(AngleUnit.RADIANS));
@@ -72,7 +77,7 @@ public class TeleOpFieldCentric extends LinearOpMode {
             telemetry.addData("target:", robot.shooter.flywheel.getTargetRpm());
             telemetry.addData("velocity:", robot.shooter.flywheel.getRpm());
             telemetry.addData("at target:", robot.shooter.flywheel.atTarget());
-            robot.shooter.updateShooter(robot.drive.localizer.getPoseEstimate(), telemetry);
+            robot.shooter.updateShooter(robot.drive.localizer.getPoseEstimate(), shouldAutoAlign, telemetry);
             telemetry.addData("Pose", robot.drive.localizer.getPoseEstimate());
             robot.update();
             telemetry.update();

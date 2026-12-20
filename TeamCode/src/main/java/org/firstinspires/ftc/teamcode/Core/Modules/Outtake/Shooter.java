@@ -45,7 +45,7 @@ public class Shooter implements Module {
         return Math.atan2(goalPose.getX(DistanceUnit.CM) - turretPose.getX(DistanceUnit.CM),goalPose.getY(DistanceUnit.CM) - turretPose.getY(DistanceUnit.CM));
     }
 
-    public void updateShooter(Pose RobotPose, Telemetry telemetry){
+    public void updateShooter(Pose RobotPose, boolean shouldUpdateTurret, Telemetry telemetry){
         double angleLeft, angleCenter, angleRight;
         double errorLeft, errorCenter, errorRight;
         turretPose = new Pose(RobotPose.getX(DistanceUnit.CM) - distanceXFromCenter, RobotPose.getY(DistanceUnit.CM) - distanceYFromCenter,DistanceUnit.CM, RobotPose.getHeading(AngleUnit.RADIANS), AngleUnit.RADIANS);
@@ -59,15 +59,21 @@ public class Shooter implements Module {
             errorRight = Math.abs(targetAngleAudienceRight - angleRight);
 
             if(errorLeft <= minimumErrorAngleForWalls && errorLeft <= errorCenter){
-                turret.setTargetAngleFromPose(turretPose,RedHiveAudienceLeft);
+                if(shouldUpdateTurret){
+                    turret.setTargetAngleFromPose(turretPose,RedHiveAudienceLeft);
+                }
                 flywheel.setTargetByDistance(getDistanceFromPose(turretPose,RedHiveAudienceLeft));
                 telemetry.addData("Dist: ", getDistanceFromPose(turretPose,RedHiveAudienceLeft));
             } else if(errorRight <= minimumErrorAngleForWalls && errorRight <= errorCenter){
-                turret.setTargetAngleFromPose(turretPose,RedHiveAudienceRight);
+                if(shouldUpdateTurret){
+                    turret.setTargetAngleFromPose(turretPose,RedHiveAudienceRight);
+                }
                 telemetry.addData("Dist: ", getDistanceFromPose(turretPose,RedHiveAudienceRight));
                 flywheel.setTargetByDistance(getDistanceFromPose(turretPose,RedHiveAudienceRight));
             } else {
-                turret.setTargetAngleFromPose(turretPose,RedHiveAudienceCenter);
+                if(shouldUpdateTurret){
+                    turret.setTargetAngleFromPose(turretPose,RedHiveAudienceCenter);
+                }
                 telemetry.addData("Dist: ", getDistanceFromPose(turretPose,RedHiveAudienceCenter));
                 flywheel.setTargetByDistance(getDistanceFromPose(turretPose,RedHiveAudienceCenter));
             }
@@ -81,16 +87,22 @@ public class Shooter implements Module {
             errorRight = Math.abs(targetAngleFlowerRight - angleRight);
 
             if(errorLeft <= minimumErrorAngleForWalls && errorLeft <= errorCenter){
-                turret.setTargetAngleFromPose(turretPose,RedHiveAudienceLeft);
+                if(shouldUpdateTurret){
+                    turret.setTargetAngleFromPose(turretPose,RedHiveAudienceLeft);
+                }
                 telemetry.addData("Dist: ", getDistanceFromPose(turretPose,RedHiveAudienceLeft));
                 flywheel.setTargetByDistance(getDistanceFromPose(turretPose,RedHiveAudienceLeft));
 
             } else if(errorRight <= minimumErrorAngleForWalls && errorRight <= errorCenter){
-                turret.setTargetAngleFromPose(turretPose,RedHiveAudienceRight);
+                if(shouldUpdateTurret){
+                    turret.setTargetAngleFromPose(turretPose,RedHiveAudienceRight);
+                }
                 telemetry.addData("Dist: ", getDistanceFromPose(turretPose,RedHiveAudienceRight));
                 flywheel.setTargetByDistance(getDistanceFromPose(turretPose,RedHiveAudienceRight));
             } else {
-                turret.setTargetAngleFromPose(turretPose,RedHiveAudienceCenter);
+                if(shouldUpdateTurret){
+                    turret.setTargetAngleFromPose(turretPose,RedHiveAudienceCenter);
+                }
                 telemetry.addData("Dist: ", getDistanceFromPose(turretPose,RedHiveAudienceCenter));
                 flywheel.setTargetByDistance(getDistanceFromPose(turretPose,RedHiveAudienceCenter));
             }
