@@ -91,6 +91,7 @@ public class Robot implements Module{
             intake.setStates(Intake.States.Collect);
         }
         if(lastAction == Actions.ShootAuto && shootAuto){
+            shootAuto = false;
             intake.setStates(Intake.States.Transfer);
             timerShoot.reset();
             stopShootAuto = true;

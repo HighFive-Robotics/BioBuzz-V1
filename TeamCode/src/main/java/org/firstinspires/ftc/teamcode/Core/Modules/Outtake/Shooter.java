@@ -88,23 +88,23 @@ public class Shooter implements Module {
 
             if(errorLeft <= minimumErrorAngleForWalls && errorLeft <= errorCenter){
                 if(shouldUpdateTurret){
-                    turret.setTargetAngleFromPose(turretPose,RedHiveAudienceLeft);
+                    turret.setTargetAngleFromPose(turretPose,RedHiveFlowerLeft);
                 }
-                telemetry.addData("Dist: ", getDistanceFromPose(turretPose,RedHiveAudienceLeft));
-                flywheel.setTargetByDistance(getDistanceFromPose(turretPose,RedHiveAudienceLeft));
+                telemetry.addData("Dist: ", getDistanceFromPose(turretPose,RedHiveFlowerLeft));
+                flywheel.setTargetByDistance(getDistanceFromPose(turretPose,RedHiveFlowerLeft));
 
             } else if(errorRight <= minimumErrorAngleForWalls && errorRight <= errorCenter){
                 if(shouldUpdateTurret){
-                    turret.setTargetAngleFromPose(turretPose,RedHiveAudienceRight);
+                    turret.setTargetAngleFromPose(turretPose,RedHiveFlowerCenter);
                 }
-                telemetry.addData("Dist: ", getDistanceFromPose(turretPose,RedHiveAudienceRight));
-                flywheel.setTargetByDistance(getDistanceFromPose(turretPose,RedHiveAudienceRight));
+                telemetry.addData("Dist: ", getDistanceFromPose(turretPose,RedHiveFlowerCenter));
+                flywheel.setTargetByDistance(getDistanceFromPose(turretPose,RedHiveFlowerCenter));
             } else {
                 if(shouldUpdateTurret){
-                    turret.setTargetAngleFromPose(turretPose,RedHiveAudienceCenter);
+                    turret.setTargetAngleFromPose(turretPose,RedHiveFlowerRight);
                 }
-                telemetry.addData("Dist: ", getDistanceFromPose(turretPose,RedHiveAudienceCenter));
-                flywheel.setTargetByDistance(getDistanceFromPose(turretPose,RedHiveAudienceCenter));
+                telemetry.addData("Dist: ", getDistanceFromPose(turretPose,RedHiveFlowerRight));
+                flywheel.setTargetByDistance(getDistanceFromPose(turretPose,RedHiveFlowerRight));
             }
         }
 

@@ -34,7 +34,7 @@ public class AutoParkLeft extends LinearOpMode {
             switch (state) {
                 case 0:
                     if (timer.milliseconds() >= 0) {
-                        robot.drive.setTargetPose(new Pose(-270, 40, DistanceUnit.CM, 0, AngleUnit.DEGREES), true);
+                        robot.drive.setTargetPose(new Pose(-285, 29, DistanceUnit.CM, 0, AngleUnit.DEGREES), true);
                         state = 1;
                     }
                     break;

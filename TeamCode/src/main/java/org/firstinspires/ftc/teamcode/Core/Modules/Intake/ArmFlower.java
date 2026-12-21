@@ -26,8 +26,8 @@ public class ArmFlower extends HighModule {
     }
 
     public ArmFlower(HardwareMap hardwareMap, double initPosition , boolean isAuto) {
-        armServoLeft = new HighServo(hardwareMap.get(Servo.class , armLeftServoName),HighServo.RunMode.Standard , initPosition , isAuto);
-        armServoRight = new HighServo(hardwareMap.get(Servo.class , armRightServoName),HighServo.RunMode.Standard , initPosition , isAuto);
+        armServoLeft = new HighServo(hardwareMap.get(Servo.class , armLeftServoName),HighServo.RunMode.MotionProfiler , initPosition , isAuto);
+        armServoRight = new HighServo(hardwareMap.get(Servo.class , armRightServoName),HighServo.RunMode.MotionProfiler , initPosition , isAuto);
         target = initPosition;
     }
 

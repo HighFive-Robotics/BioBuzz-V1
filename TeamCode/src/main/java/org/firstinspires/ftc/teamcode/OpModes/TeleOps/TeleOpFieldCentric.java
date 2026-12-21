@@ -26,7 +26,7 @@ public class TeleOpFieldCentric extends LinearOpMode {
             }
 
             if(gamepad1.dpadUpWasPressed()){
-                robot.drive.localizer.resetPosition(new Pose(-155,85, DistanceUnit.CM, 90,AngleUnit.DEGREES));
+                robot.drive.localizer.resetPosition(new Pose(-150,90, DistanceUnit.CM, 90,AngleUnit.DEGREES));
             }
 
             if(gamepad1.triangleWasPressed()){

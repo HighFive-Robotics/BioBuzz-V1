@@ -366,13 +366,13 @@ public class Constants {
         public static class IntakeSensorsConstants {
             public static double safetyPercentage = 90; // %
             public static double sensorTime = 300; //in ms
-            public static double maxCurrentDrawnIntake = 2.5; //in Amps
+            public static double maxCurrentDrawnIntake = 3; //in Amps
         }
 
         @Config
         public static class ArmIntake {
-            public static double collectPose = 0.87;
-            public static double waitPose = 0.2;
+            public static double collectPose = 0.53;
+            public static double waitPose = 0.3;
         }
 
         @Config
@@ -421,7 +421,7 @@ public class Constants {
             public static Pose RedHiveAudienceCenter = new Pose(-150,147.5, DistanceUnit.CM);
             public static Pose RedHiveAudienceLeft = new Pose(RedHiveAudienceCenter.getX(DistanceUnit.CM),RedHiveAudienceCenter.getY(DistanceUnit.CM) - centerToCornerDistance, DistanceUnit.CM);
             public static Pose RedHiveAudienceRight = new Pose(RedHiveAudienceCenter.getX(DistanceUnit.CM),RedHiveAudienceCenter.getY(DistanceUnit.CM) + centerToCornerDistance, DistanceUnit.CM);
-            public static Pose RedHiveFlowerCenter = new Pose(-230,147.5, DistanceUnit.CM);
+            public static Pose RedHiveFlowerCenter = new Pose(-200,147.5, DistanceUnit.CM);
             public static Pose RedHiveFlowerLeft = new Pose(RedHiveFlowerCenter.getX(DistanceUnit.CM),RedHiveFlowerCenter.getY(DistanceUnit.CM) + centerToCornerDistance, DistanceUnit.CM);
             public static Pose RedHiveFlowerRight = new Pose(RedHiveFlowerCenter.getX(DistanceUnit.CM),RedHiveFlowerCenter.getY(DistanceUnit.CM) - centerToCornerDistance, DistanceUnit.CM);
 
