@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.OpModes.Tests;
 
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.DeviceNames.flywheelMotorName;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.DeviceNames.flywheelMotorNameLeft;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.DeviceNames.flywheelMotorNameRight;
 
 import android.annotation.SuppressLint;
 
@@ -36,10 +37,14 @@ public class FlywheelAccelerationTest extends LinearOpMode {
         List<LynxModule> hubs = hardwareMap.getAll(LynxModule.class);
         for (LynxModule hub : hubs) hub.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
 
-        DcMotorEx motor = hardwareMap.get(DcMotorEx.class, flywheelMotorName);
-        motor.setDirection(DcMotorSimple.Direction.REVERSE);
-        motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        DcMotorEx motor1 = hardwareMap.get(DcMotorEx.class, flywheelMotorNameLeft);
+        DcMotorEx motor2 = hardwareMap.get(DcMotorEx.class, flywheelMotorNameRight);
+        motor1.setDirection(DcMotorSimple.Direction.REVERSE);
+        motor1.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        motor1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        motor2.setDirection(DcMotorSimple.Direction.FORWARD);
+        motor2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        motor2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
         telemetry.addLine("Flywheel must be completely stopped. Press START.");
         telemetry.update();
@@ -49,12 +54,13 @@ public class FlywheelAccelerationTest extends LinearOpMode {
         // 1. Full power until the speed stops rising
         List<double[]> samples = new ArrayList<>();
         ElapsedTime timer = new ElapsedTime();
-        motor.setPower(testPower);
+        motor1.setPower(testPower);
+        motor2.setPower(testPower);
         String stopReason = "stopped by driver";
         while (opModeIsActive()) {
             for (LynxModule hub : hubs) hub.clearBulkCache();
             double now = timer.seconds();
-            double rpm = -motor.getVelocity() / 28 * 60;
+            double rpm = motor1.getVelocity() / 28 * 60;
             samples.add(new double[]{now, rpm});
 
             double pastRpm = Double.NaN;
@@ -76,7 +82,8 @@ public class FlywheelAccelerationTest extends LinearOpMode {
                 break;
             }
         }
-        motor.setPower(0);
+        motor1.setPower(0);
+        motor2.setPower(0);
 
         // 2. Acceleration at each sample = slope of a straight-line fit over a short window
         double peakAccel = Double.NaN, topRpm = 0;

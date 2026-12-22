@@ -60,7 +60,8 @@ public class Constants {
         public static String breakBeamNameUp = "BU";
         public static String breakBeamNameDown = "BD";
         public static String hoodServoName = "H";
-        public static String flywheelMotorName = "SM";
+        public static String flywheelMotorNameLeft = "SML";
+        public static String flywheelMotorNameRight = "SMR";
         public static String turretServoName = "T";
         public static String ledName = "L";
         public static String pinPointName = "odo";
@@ -412,11 +413,11 @@ public class Constants {
             public static double centerToCornerDistance = 5;//in cm
             public static double minimumErrorAngleForWalls = Math.PI / 5;
             public static double targetAngleAudienceCenter = -Math.PI / 2;
-            public static double targetAngleAudienceLeft = -Math.PI / 4;
-            public static double targetAngleAudienceRight = - 3 * Math.PI / 4;
+            public static double targetAngleAudienceLeft = -3 * Math.PI / 4;
+            public static double targetAngleAudienceRight = -Math.PI / 4;
             public static double targetAngleFlowerCenter = Math.PI / 2;
-            public static double targetAngleFlowerLeft = 3 * Math.PI / 4;
-            public static double targetAngleFlowerRight = Math.PI / 4;
+            public static double targetAngleFlowerLeft = Math.PI / 4;
+            public static double targetAngleFlowerRight = 3 *  Math.PI / 4;
 
             public static Pose RedHiveAudienceCenter = new Pose(-150,147.5, DistanceUnit.CM);
             public static Pose RedHiveAudienceLeft = new Pose(RedHiveAudienceCenter.getX(DistanceUnit.CM),RedHiveAudienceCenter.getY(DistanceUnit.CM) - centerToCornerDistance, DistanceUnit.CM);
@@ -442,14 +443,14 @@ public class Constants {
             public static double ticksPerMotorRev = 28;
             public static double targetTest = 3250;
 
-            public static double kS = 0.1;
-            public static double kV = 0.000135;
-            public static double kA = 0.0003;
+            public static double kS = 0.05;
+            public static double kV = 0.000155;
+            public static double kA = 0.00016;
 
             public static double kP = 0.003;
             public static double kI = 0.0;
             public static double kD = 0.0;
-            public static double maxAccelerationRpmS = 3250;
+            public static double maxAccelerationRpmS = 5750;
             public static double tolerance = 40;
 
             public static double[] curveDistanceM = {0.750, 1.000, 1.500, 2.000, 2.500, 3.000, 3.500};

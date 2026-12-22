@@ -1,8 +1,5 @@
 package org.firstinspires.ftc.teamcode.Core.Modules.Outtake;
 
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.curveDistanceM;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.curveRpm;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.curveSlope;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.kA;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.kD;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.kI;
@@ -25,30 +22,32 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.teamcode.Core.Util.Algorithm.VelocityPID;
 import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighEncoder;
 import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighMotor;
-import org.firstinspires.ftc.teamcode.Core.Util.Math.Interpolation;
 
 public class Flywheel implements Module {
 
-    private final HighMotor motor;
+    private final HighMotor motorLeft, motorRight;
     private final HighEncoder encoder;
     private final VelocityPID pid = new VelocityPID(kP, kI, kD, kS, kV, kA, maxAccelerationRpmS);
     private double targetRpm = 0, rpm = 0;
 
     public Flywheel(HardwareMap hardwareMap) {
-        DcMotorEx lowMotor = hardwareMap.get(DcMotorEx.class, Constants.DeviceNames.flywheelMotorName);
+        DcMotorEx lowMotor = hardwareMap.get(DcMotorEx.class, Constants.DeviceNames.flywheelMotorNameLeft);
         lowMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         lowMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         lowMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         lowMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-        motor = new HighMotor(lowMotor);
+        motorLeft = new HighMotor(lowMotor);
+        motorRight = new HighMotor(hardwareMap.get(DcMotorEx.class,Constants.DeviceNames.flywheelMotorNameRight));
+        motorRight.motor.setDirection(DcMotorSimple.Direction.FORWARD);
+        motorRight.motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         encoder = new HighEncoder(lowMotor, false);
     }
 
     public static double rpmForDistance(double distance) {
-        if(distance >= 80 && distance <= 200){
-            return -0.0111607 * distance * distance + 8.84821 * distance +2378.57143;
+        if(distance >= 140 && distance <= 230){
+            return 5 * distance + 2400;
         }
-        return 3350;
+        return 3100;
     }
 
     public void setTargetRpm(double rpm) {
@@ -87,17 +86,23 @@ public class Flywheel implements Module {
     }
 
     public double getPower() {
-        return motor.getPower();
+        return motorLeft.getPower();
     }
 
-    public HighMotor getMotor(){
-        return motor;
+    public HighMotor getMotorLeft(){
+        return motorLeft;
+    }
+
+    public HighMotor getMotorRight(){
+        return motorRight;
     }
 
     @Override
     public void update() {
         rpm = readRpm();
-        motor.setPower(calculatePower());
-        motor.update();
+        motorLeft.setPower(calculatePower());
+        motorRight.setPower(calculatePower());
+        motorLeft.update();
+        motorRight.update();
     }
 }

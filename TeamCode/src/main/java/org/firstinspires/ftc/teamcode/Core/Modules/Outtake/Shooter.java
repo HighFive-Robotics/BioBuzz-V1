@@ -92,7 +92,6 @@ public class Shooter implements Module {
                 }
                 telemetry.addData("Dist: ", getDistanceFromPose(turretPose,RedHiveFlowerLeft));
                 flywheel.setTargetByDistance(getDistanceFromPose(turretPose,RedHiveFlowerLeft));
-
             } else if(errorRight <= minimumErrorAngleForWalls && errorRight <= errorCenter){
                 if(shouldUpdateTurret){
                     turret.setTargetAngleFromPose(turretPose,RedHiveFlowerCenter);
