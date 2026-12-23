@@ -387,8 +387,7 @@ public class Constants {
         @Config
         public static class TransferPowers {
             public static double powerTransfer = 1;
-            public static double powerTransferBaseTransfer = 0.85;
-            public static double collectPowerTransfer = 0.8;
+            public static double collectPowerTransfer = 0.3;
             public static double reversePowerTransfer = -1;
             public static double waitPowerTransfer = 0;
         }
@@ -417,7 +416,7 @@ public class Constants {
             public static double targetAngleAudienceRight = -Math.PI / 4;
             public static double targetAngleFlowerCenter = Math.PI / 2;
             public static double targetAngleFlowerLeft = Math.PI / 4;
-            public static double targetAngleFlowerRight = 3 *  Math.PI / 4;
+            public static double targetAngleFlowerRight = 3 * Math.PI / 4;
 
             public static Pose RedHiveAudienceCenter = new Pose(-150,147.5, DistanceUnit.CM);
             public static Pose RedHiveAudienceLeft = new Pose(RedHiveAudienceCenter.getX(DistanceUnit.CM),RedHiveAudienceCenter.getY(DistanceUnit.CM) - centerToCornerDistance, DistanceUnit.CM);
@@ -452,10 +451,6 @@ public class Constants {
             public static double kD = 0.0;
             public static double maxAccelerationRpmS = 5750;
             public static double tolerance = 40;
-
-            public static double[] curveDistanceM = {0.750, 1.000, 1.500, 2.000, 2.500, 3.000, 3.500};
-            public static double[] curveRpm = {2307.0, 2367.0, 2516.0, 2695.0, 2875.0, 3050.0, 3239.0};
-            public static double[] curveSlope = {220.666667, 262.726531, 325.256098, 358.997214, 354.929577, 363.461538, 392.000000};
         }
     }
 }

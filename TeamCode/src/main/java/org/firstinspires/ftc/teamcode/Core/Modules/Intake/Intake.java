@@ -233,9 +233,6 @@ public class Intake implements Module {
             } else {
                 setPowerIntake(IntakePowers.Collect);
             }
-            if(PollenUp && transferMotor.motor.getCurrent(CurrentUnit.AMPS) >= maxCurrentDrawnIntake){
-                setPowerTransfer(TransferPowers.Wait);
-            }
         }
 
         if(shouldStartTransfer && blocker.atTarget()){
