@@ -32,13 +32,13 @@ public class Flywheel implements Module {
 
     public Flywheel(HardwareMap hardwareMap) {
         DcMotorEx lowMotor = hardwareMap.get(DcMotorEx.class, Constants.DeviceNames.flywheelMotorNameLeft);
-        lowMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        lowMotor.setDirection(DcMotorSimple.Direction.FORWARD);
         lowMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         lowMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         lowMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         motorLeft = new HighMotor(lowMotor);
         motorRight = new HighMotor(hardwareMap.get(DcMotorEx.class,Constants.DeviceNames.flywheelMotorNameRight));
-        motorRight.motor.setDirection(DcMotorSimple.Direction.FORWARD);
+        motorRight.motor.setDirection(DcMotorSimple.Direction.REVERSE);
         motorRight.motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         encoder = new HighEncoder(lowMotor, false);
     }

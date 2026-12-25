@@ -443,13 +443,13 @@ public class Constants {
             public static double targetTest = 3250;
 
             public static double kS = 0.05;
-            public static double kV = 0.000155;
-            public static double kA = 0.00016;
+            public static double kV = 0.00016;
+            public static double kA = 0.00013;
 
             public static double kP = 0.003;
             public static double kI = 0.0;
             public static double kD = 0.0;
-            public static double maxAccelerationRpmS = 5750;
+            public static double maxAccelerationRpmS = 6250;
             public static double tolerance = 40;
         }
     }

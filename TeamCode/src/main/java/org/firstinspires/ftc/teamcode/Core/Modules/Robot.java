@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Core.Modules;
 
 import static org.firstinspires.ftc.teamcode.Core.Modules.Robot.Actions.StopShootAuto;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Globals.setVoltage;
 
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -19,6 +20,7 @@ public class Robot implements Module{
 
     HardwareMap hardwareMap;
     ElapsedTime timerShoot = new ElapsedTime();
+    ElapsedTime timerVoltage = new ElapsedTime();
     public List<LynxModule> allHubs;
     public Actions lastAction = Actions.None;
     public SpeediDrive drive;
@@ -82,6 +84,11 @@ public class Robot implements Module{
 
     @Override
     public void update() {
+        if(timerVoltage.milliseconds() >= 1000){
+            setVoltage(hardwareMap.voltageSensor.iterator().next().getVoltage());
+            timerVoltage.reset();
+        }
+
         if(lastAction == Actions.Shoot && shoot){
             shoot = false;
             intake.setStates(Intake.States.Transfer);

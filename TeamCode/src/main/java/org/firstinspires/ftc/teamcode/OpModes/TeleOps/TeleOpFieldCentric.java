@@ -31,6 +31,7 @@ public class TeleOpFieldCentric extends LinearOpMode {
 
             if(gamepad1.triangleWasPressed()){
                 shouldAutoAlign = !shouldAutoAlign;
+                robot.shooter.turret.setTarget(0);
             }
 
             robot.drive.driveFieldCentric(gamepad1, robot.drive.localizer.getPoseEstimate().getHeading(AngleUnit.RADIANS));
